@@ -1,4 +1,6 @@
 import Navbar from '../components/Navbar'
+import NewsTicker from '../components/NewsTicker'
+import Footer from '../components/Footer'
 
 export default function MainLayout({
   children,
@@ -7,8 +9,10 @@ export default function MainLayout({
 }) {
   return (
     <>
+      <NewsTicker />
       <Navbar />
       {children}
+      <Footer />
     </>
   )
 }

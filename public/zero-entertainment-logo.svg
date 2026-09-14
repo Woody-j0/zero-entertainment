@@ -1,19 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="logoTitle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" role="img" aria-labelledby="logoTitle">
   <title id="logoTitle">Zero Entertainment logo</title>
   <defs>
-    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07122e" />
-      <stop offset="100%" stop-color="#113b8e" />
-    </linearGradient>
-    <linearGradient id="darkRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4c78ff" />
-      <stop offset="100%" stop-color="#0c60e1" />
-    </linearGradient>
+    <!-- Background Space Gradient -->
+    <radialGradient id="spaceGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#030c27" />
+      <stop offset="70%" stop-color="#010618" />
+      <stop offset="100%" stop-color="#000105" />
+    </radialGradient>
+    
+    <!-- Globe Glow -->
+    <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e5bfb" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#0b247f" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000105" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Star and Text Glow -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Inner Glow for Globe Edge -->
+    <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="88%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="98%" stop-color="#1e5bfb" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1e5bfb" stop-opacity="1" />
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="96" fill="url(#darkGrad)" />
-  <circle cx="256" cy="256" r="212" fill="#08122c" />
-  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#darkRing)" stroke-width="20" />
-  <text x="256" y="170" font-family="Montserrat, sans-serif" font-size="32" text-anchor="middle" fill="#8fa6ff" letter-spacing="4">2024</text>
-  <text x="256" y="294" font-family="Montserrat, sans-serif" font-size="92" font-weight="800" text-anchor="middle" fill="#ffffff">ZERO</text>
-  <text x="256" y="360" font-family="Montserrat, sans-serif" font-size="18" text-anchor="middle" fill="#8fa6ff" letter-spacing="5">ENTERTAINMENT</text>
+
+  <!-- Stars / Background Sparkles -->
+  <g opacity="0.85">
+    <circle cx="170" cy="180" r="1" fill="#fff" />
+    <circle cx="210" cy="140" r="1.5" fill="#fff" />
+    <circle cx="330" cy="190" r="1.2" fill="#fff" />
+    <circle cx="310" cy="310" r="1" fill="#fff" />
+    <circle cx="190" cy="330" r="1.5" fill="#fff" />
+    <circle cx="150" cy="270" r="1" fill="#fff" />
+    <circle cx="250" cy="120" r="1.2" fill="#fff" />
+    <circle cx="280" cy="135" r="1" fill="#fff" />
+    <circle cx="230" cy="360" r="1.3" fill="#fff" />
+  </g>
+
+  <!-- Main Globe Outer Rim -->
+  <circle cx="250" cy="250" r="150" fill="url(#spaceGrad)" stroke="#1e5bfb" stroke-width="4" filter="url(#glow)" />
+  <circle cx="250" cy="250" r="150" fill="url(#globeGlow)" />
+  <circle cx="250" cy="250" r="150" fill="url(#innerGlow)" />
+
+  <!-- Globe Grid Lines (Latitudes and Longitudes) -->
+  <g stroke="#2d6cff" stroke-width="1.2" opacity="0.65" fill="none">
+    <!-- Latitudes -->
+    <ellipse cx="250" cy="250" rx="150" ry="32" />
+    <ellipse cx="250" cy="250" rx="150" ry="75" />
+    <ellipse cx="250" cy="250" rx="150" ry="118" />
+    <!-- Longitudes -->
+    <ellipse cx="250" cy="250" rx="38" ry="150" />
+    <ellipse cx="250" cy="250" rx="80" ry="150" />
+    <ellipse cx="250" cy="250" rx="122" ry="150" />
+    <!-- Horizontal & Vertical Center Lines -->
+    <line x1="100" y1="250" x2="400" y2="250" stroke-width="1.5" />
+    <line x1="250" y1="100" x2="250" y2="400" stroke-width="1.5" />
+  </g>
+
+  <!-- Outer Ring Arcs (Left and Right, elegant crescent style) -->
+  <path d="M 215 50 A 200 200 0 0 0 135 345" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+  <path d="M 285 50 A 200 200 0 0 1 365 345" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Texts -->
+  <!-- Top Text: 2024 -->
+  <text x="250" y="32" font-family="'Montserrat', 'Inter', sans-serif" font-size="26" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">2024</text>
+
+  <!-- Middle Text: ZERO (Beautiful cursive/serif font) -->
+  <text x="250" y="272" font-family="'Playfair Display', 'Georgia', 'Times New Roman', serif" font-size="96" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle" filter="url(#glow)">ZERO</text>
+
+  <!-- Bottom Text: ENTERTAINMENT -->
+  <text x="250" y="395" font-family="'Montserrat', 'Inter', sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="5">ENTERTAINMENT</text>
 </svg>

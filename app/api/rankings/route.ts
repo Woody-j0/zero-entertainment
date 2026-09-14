@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url)
   const published = url.searchParams.get('published')
 
-  let query = supabaseServer.from('rankings').select('*').order('rank', { ascending: true })
+  let query = supabaseServer.from('rankings').select('*').order('position', { ascending: true })
   if (published === 'true') {
     query = query.eq('published', true)
   }
@@ -31,12 +31,13 @@ export async function POST(req: Request) {
   const body = await req.json()
 
   const payload = {
-    artist_name: body.artist_name,
-    rank: Number(body.rank) || 1,
+    artist_id: body.artist_id,
+    position: Number(body.position) || 1,
     genre: body.genre || 'AFROBEATS',
     streams: Number(body.streams) || 0,
     weeks: Number(body.weeks) || 1,
-    change: body.change || 'stable',
+    trend: body.trend || 'stable',
+    editor_note: body.editor_note || '',
     published: Boolean(body.published),
   }
 

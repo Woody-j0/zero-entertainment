@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { MusicProvider } from './context/MusicContext'
+import GlobalPlayer from './components/GlobalPlayer'
 
 export const metadata: Metadata = {
   title: 'Zero Entertainment — Sierra Leone',
@@ -18,7 +20,10 @@ export default function RootLayout({
         <script noModule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
       </head>
       <body>
-        {children}
+        <MusicProvider>
+          {children}
+          <GlobalPlayer />
+        </MusicProvider>
       </body>
     </html>
   )

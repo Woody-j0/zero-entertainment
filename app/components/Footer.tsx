@@ -119,13 +119,18 @@ export default function Footer() {
               <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 2, fontWeight: 700, marginBottom: 20 }}>
                 PLATFORM
               </div>
-              {['Submit Music', 'Advertise', 'Admin Login', 'Contact Us'].map(link => (
-                <div key={link} style={{
-                  fontSize: 13, color: '#3a5a7a',
-                  marginBottom: 10, cursor: 'pointer',
+              {[
+                { label: 'Submit Music', href: '/submit' },
+                { label: 'Advertise', href: '/advertise' },
+                { label: 'Admin Login', href: '/admin' },
+                { label: 'Contact Us', href: '/contact' },
+              ].map(item => (
+                <Link key={item.label} href={item.href} style={{
+                  display: 'block', fontSize: 13, color: '#3a5a7a',
+                  marginBottom: 10, textDecoration: 'none',
                 }}>
-                  {link}
-                </div>
+                  {item.label}
+                </Link>
               ))}
             </div>
 
@@ -134,13 +139,18 @@ export default function Footer() {
               <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 2, fontWeight: 700, marginBottom: 20 }}>
                 COMPANY
               </div>
-              {['About Us', 'Privacy Policy', 'Terms of Use', 'Sitemap'].map(link => (
-                <div key={link} style={{
-                  fontSize: 13, color: '#3a5a7a',
-                  marginBottom: 10, cursor: 'pointer',
+              {[
+                { label: 'About Us', href: '/about' },
+                { label: 'Privacy Policy', href: '/contact' },
+                { label: 'Terms of Use', href: '/contact' },
+                { label: 'Sitemap', href: '/' },
+              ].map(item => (
+                <Link key={item.label} href={item.href} style={{
+                  display: 'block', fontSize: 13, color: '#3a5a7a',
+                  marginBottom: 10, textDecoration: 'none',
                 }}>
-                  {link}
-                </div>
+                  {item.label}
+                </Link>
               ))}
             </div>
 

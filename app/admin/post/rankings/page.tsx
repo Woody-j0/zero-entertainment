@@ -1,22 +1,53 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { supabase } from '../../../lib/supabase'
 import Link from 'next/link'
 
+interface Artist {
+  id: string
+  name: string
+}
+
 export default function PostRanking() {
+  const [artists, setArtists] = useState<Artist[]>([])
   const [form, setForm] = useState({
-    artist_name: '',
-    rank: '1',
+    artist_id: '',
+    position: '1',
     genre: 'AFROBEATS',
     streams: '0',
     weeks: '1',
-    change: 'stable',
+    trend: 'stable',
+    editor_note: '',
     published: false,
   })
   const [loading, setLoading] = useState(false)
+  const [fetchingArtists, setFetchingArtists] = useState(true)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadArtists() {
+      try {
+        const { data, error } = await supabase
+          .from('artists')
+          .select('id, name')
+          .order('name', { ascending: true })
+
+        if (error) throw error
+        setArtists(data || [])
+        if (data && data.length > 0) {
+          setForm(prev => ({ ...prev, artist_id: data[0].id }))
+        }
+      } catch (err: any) {
+        console.error('Error fetching artists:', err.message)
+      } finally {
+        setFetchingArtists(false)
+      }
+    }
+
+    loadArtists()
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const target = e.target
@@ -25,8 +56,8 @@ export default function PostRanking() {
   }
 
   const handleSubmit = async () => {
-    if (!form.artist_name) {
-      setError('Please fill in the artist name')
+    if (!form.artist_id) {
+      setError('Please select an artist')
       return
     }
 
@@ -57,15 +88,16 @@ export default function PostRanking() {
       setError(result?.error || 'Error saving ranking')
     } else {
       setSuccess(true)
-      setForm({
-        artist_name: '',
-        rank: '1',
-        genre: 'AFROBEATS',
+      // Reset form but keep selected artist
+      setForm(prev => ({
+        ...prev,
+        position: (Number(prev.position) + 1).toString(), // auto increment position for convenience
         streams: '0',
         weeks: '1',
-        change: 'stable',
+        trend: 'stable',
+        editor_note: '',
         published: false,
-      })
+      }))
     }
 
     setLoading(false)
@@ -148,40 +180,52 @@ export default function PostRanking() {
           padding: '32px',
         }}>
 
-          {/* Artist Name */}
+          {/* Artist Selection */}
           <div style={{ marginBottom: 24 }}>
             <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#e8f0ff', marginBottom: 8 }}>
-              Artist Name *
+              Select Artist *
             </label>
-            <input
-              type="text"
-              name="artist_name"
-              value={form.artist_name}
-              onChange={handleChange}
-              className="input-field"
-              style={{
-                width: '100%',
-                padding: '12px 16px',
-                background: 'rgba(5,13,26,0.8)',
-                border: '1px solid rgba(26,111,255,0.2)',
-                borderRadius: 10,
-                color: '#fff',
-                fontSize: 14,
-              }}
-              placeholder="Enter artist name"
-            />
+            {fetchingArtists ? (
+              <p style={{ color: '#6a8aaa', fontSize: 14 }}>Loading registered artists...</p>
+            ) : (
+              <select
+                name="artist_id"
+                value={form.artist_id}
+                onChange={handleChange}
+                className="input-field"
+                style={{
+                  width: '100%',
+                  padding: '12px 16px',
+                  background: 'rgba(5,13,26,0.8)',
+                  border: '1px solid rgba(26,111,255,0.2)',
+                  borderRadius: 10,
+                  color: '#fff',
+                  fontSize: 14,
+                }}
+              >
+                {artists.length === 0 ? (
+                  <option value="">No artists found. Please register an artist first.</option>
+                ) : (
+                  artists.map(art => (
+                    <option key={art.id} value={art.id}>
+                      {art.name}
+                    </option>
+                  ))
+                )}
+              </select>
+            )}
           </div>
 
-          {/* Rank & Genre */}
+          {/* Position & Genre */}
           <div style={{ display: 'flex', gap: 16, marginBottom: 24 }}>
             <div style={{ flex: 1 }}>
               <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#e8f0ff', marginBottom: 8 }}>
-                Rank
+                Chart Position
               </label>
               <input
                 type="number"
-                name="rank"
-                value={form.rank}
+                name="position"
+                value={form.position}
                 onChange={handleChange}
                 className="input-field"
                 style={{
@@ -275,14 +319,14 @@ export default function PostRanking() {
             </div>
           </div>
 
-          {/* Change */}
+          {/* Trend & Editor's Note */}
           <div style={{ marginBottom: 24 }}>
             <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#e8f0ff', marginBottom: 8 }}>
-              Position Change
+              Trend Direction
             </label>
             <select
-              name="change"
-              value={form.change}
+              name="trend"
+              value={form.trend}
               onChange={handleChange}
               className="input-field"
               style={{
@@ -295,11 +339,37 @@ export default function PostRanking() {
                 fontSize: 14,
               }}
             >
+              <option value="stable">Stable —</option>
               <option value="up">Up ↑</option>
               <option value="down">Down ↓</option>
-              <option value="stable">Stable —</option>
               <option value="new">New Entry</option>
             </select>
+          </div>
+
+          {/* Editor Note */}
+          <div style={{ marginBottom: 24 }}>
+            <label style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#e8f0ff', marginBottom: 8 }}>
+              Editor's Note
+            </label>
+            <textarea
+              name="editor_note"
+              value={form.editor_note}
+              onChange={handleChange}
+              className="input-field"
+              rows={3}
+              style={{
+                width: '100%',
+                padding: '12px 16px',
+                background: 'rgba(5,13,26,0.8)',
+                border: '1px solid rgba(26,111,255,0.2)',
+                borderRadius: 10,
+                color: '#fff',
+                fontSize: 14,
+                resize: 'vertical',
+                fontFamily: 'inherit',
+              }}
+              placeholder="e.g. Dominating charts with her new single..."
+            />
           </div>
 
           {/* Published */}
@@ -319,7 +389,7 @@ export default function PostRanking() {
           {/* Submit Button */}
           <button
             onClick={handleSubmit}
-            disabled={loading}
+            disabled={loading || !form.artist_id}
             style={{
               width: '100%',
               padding: '14px 24px',
@@ -329,7 +399,7 @@ export default function PostRanking() {
               color: '#fff',
               fontSize: 16,
               fontWeight: 700,
-              cursor: loading ? 'not-allowed' : 'pointer',
+              cursor: (loading || !form.artist_id) ? 'not-allowed' : 'pointer',
               transition: 'all 0.2s ease',
             }}
           >

@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 
 const QUICK_ACTIONS = [
   { label: 'Write News', href: '/admin/posts/create' },
-  { label: 'Add Music', href: '/admin/post/music' },
+  { label: 'Add Music', href: '/admin/music' },
   { label: 'Add Artist', href: '/admin/post/artist' },
   { label: 'Update Rankings', href: '/admin/post/rankings' },
 ]

@@ -114,27 +114,28 @@ export default function Hero() {
           pointerEvents: 'none',
         }} />
 
-        {/* Floating music orb */}
+        {/* Floating brand logo */}
         <div className="floating" style={{
-          position: 'absolute', right: '8%', top: '20%',
-          width: 280, height: 280, borderRadius: '50%',
-          border: '1px solid rgba(26,111,255,0.15)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          position: 'absolute',
+          right: '8%',
+          top: '20%',
+          width: 340,
+          height: 340,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <div style={{
-            width: 200, height: 200, borderRadius: '50%',
-            border: '1px solid rgba(26,111,255,0.25)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <div style={{
-              width: 120, height: 120, borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(26,111,255,0.3), rgba(10,61,158,0.5))',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 40,
-              boxShadow: '0 0 60px rgba(26,111,255,0.3)',
-            }}>🎵</div>
-          </div>
+          <img
+            src="/zero-entertainment-logo.svg"
+            alt="Zero Entertainment Brand Logo"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 0 35px rgba(26, 111, 255, 0.5))',
+            }}
+          />
         </div>
 
         {/* Main content */}
