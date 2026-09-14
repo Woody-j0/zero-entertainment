@@ -235,7 +235,7 @@ export default function AdminShopPage() {
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: 12, borderBottom: '1px solid rgba(255,255,255,0.08)', pb: 16 }}>
+      <div style={{ display: 'flex', gap: 12, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 16 }}>
         <button
           onClick={() => setActiveTab('products')}
           style={{

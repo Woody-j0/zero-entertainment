@@ -392,7 +392,7 @@ export default function ShopPage() {
           }}>
             
             {/* Modal Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.08)', pb: 16 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 16 }}>
               <div>
                 <h2 style={{ fontSize: 24, fontWeight: 800, color: '#fff', margin: 0 }}>
                   Checkout & Payment
@@ -448,7 +448,7 @@ export default function ShopPage() {
                   ) : (
                     <div>
                       {cart.map(item => (
-                        <div key={item.product.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, pb: 10, borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                        <div key={item.product.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, paddingBottom: 10, borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                           <div>
                             <div style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{item.product.title}</div>
                             <div style={{ fontSize: 12, color: '#6a8aaa' }}>NLe {item.product.price} each</div>
@@ -456,7 +456,7 @@ export default function ShopPage() {
                           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                             <div style={{ display: 'flex', alignItems: 'center', background: '#050d1a', border: '1px solid rgba(26,111,255,0.3)', borderRadius: 8 }}>
                               <button onClick={() => updateQuantity(item.product.id, -1)} style={{ background: 'none', border: 'none', color: '#fff', width: 28, height: 28, cursor: 'pointer' }}>-</button>
-                              <span style={{ fontSize: 13, fontWeight: 700, px: 6 }}>{item.quantity}</span>
+                              <span style={{ fontSize: 13, fontWeight: 700, paddingLeft: 6, paddingRight: 6 }}>{item.quantity}</span>
                               <button onClick={() => updateQuantity(item.product.id, 1)} style={{ background: 'none', border: 'none', color: '#fff', width: 28, height: 28, cursor: 'pointer' }}>+</button>
                             </div>
                             <div style={{ fontSize: 14, fontWeight: 800, color: '#1a6fff', minWidth: 70, textAlign: 'right' }}>
