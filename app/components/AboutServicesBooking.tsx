@@ -89,7 +89,7 @@ export default function AboutServicesBooking({
   return (
     <>
       {/* Services Summary Section */}
-      <section style={{ padding: '80px 40px', background: '#050d1a', borderTop: '1px solid rgba(26,111,255,0.12)' }}>
+      <section className="ze-section" style={{ background: '#050d1a', borderTop: '1px solid rgba(26,111,255,0.12)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div
             style={{
@@ -216,8 +216,8 @@ export default function AboutServicesBooking({
       {/* Interactive Booking Form Section */}
       <section
         id="booking-form-section"
+        className="ze-section"
         style={{
-          padding: '80px 40px',
           background: '#070f1e',
           borderTop: '1px solid rgba(26,111,255,0.15)',
         }}
@@ -316,7 +316,7 @@ export default function AboutServicesBooking({
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 14 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div className="ze-two-col">
                   <div>
                     <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: '#8ea8c8', marginBottom: 6 }}>
                       SERVICE *
@@ -389,7 +389,7 @@ export default function AboutServicesBooking({
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div className="ze-two-col">
                   <div>
                     <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: '#8ea8c8', marginBottom: 6 }}>
                       PHONE / WHATSAPP *

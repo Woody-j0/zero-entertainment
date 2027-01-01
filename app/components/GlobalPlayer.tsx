@@ -28,20 +28,9 @@ export default function GlobalPlayer() {
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: 0, left: 0, right: 0,
-      background: 'rgba(5,13,26,0.97)',
-      backdropFilter: 'blur(20px)',
-      borderTop: '1px solid rgba(26,111,255,0.2)',
-      padding: '12px 24px',
-      display: 'flex',
-      alignItems: 'center',
-      gap: 24,
-      zIndex: 900,
-    }}>
+    <div className="ze-player-bar">
       {/* Song Info */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 200 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 150, maxWidth: '100%' }}>
         {currentSong.cover_url ? (
           <img src={currentSong.cover_url} alt="cover" style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover' }} />
         ) : (
@@ -93,7 +82,7 @@ export default function GlobalPlayer() {
       </div>
 
       {/* Volume */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 120 }}>
+      <div className="ze-player-volume">
         <span style={{ fontSize: 16 }}>🔊</span>
         <input
           type="range" min={0} max={1} step={0.01} value={volume}

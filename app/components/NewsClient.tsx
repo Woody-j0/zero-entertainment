@@ -108,9 +108,9 @@ export default function NewsClient({
 
       {/* Page Header */}
       <div
+        className="ze-section-sm"
         style={{
           background: 'linear-gradient(135deg, #070f1e, #0a2a5e)',
-          padding: '60px 40px',
           borderBottom: '1px solid rgba(26,111,255,0.2)',
         }}
       >
@@ -118,7 +118,7 @@ export default function NewsClient({
           <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 12 }}>
             STAY INFORMED
           </div>
-          <h1 style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
+          <h1 className="ze-page-title" style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
             Entertainment News
           </h1>
           <p style={{ fontSize: 16, color: '#6a8aaa', maxWidth: 500 }}>
@@ -129,8 +129,8 @@ export default function NewsClient({
 
       {/* Category Filter */}
       <div
+        className="ze-bar"
         style={{
-          padding: '24px 40px',
           borderBottom: '1px solid rgba(26,111,255,0.1)',
           background: '#070f1e',
         }}
@@ -191,7 +191,7 @@ export default function NewsClient({
       </div>
 
       {/* Articles */}
-      <div style={{ padding: '60px 40px' }}>
+      <div className="ze-section-sm">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           {filteredArticles.length === 0 ? (
             <div

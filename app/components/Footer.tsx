@@ -6,13 +6,12 @@ export default function Footer() {
     <div>
 
       {/* Submit Music CTA */}
-      <section style={{ padding: '80px 40px', background: '#070f1e' }}>
+      <section className="ze-section" style={{ background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div style={{
+          <div className="ze-cta-box" style={{
             background: 'linear-gradient(135deg, #0a2a5e 0%, #0d1f42 50%, #0a3d9e 100%)',
             border: '1px solid rgba(26,111,255,0.3)',
             borderRadius: 28,
-            padding: '72px 60px',
             textAlign: 'center',
             position: 'relative',
             overflow: 'hidden',
@@ -20,7 +19,7 @@ export default function Footer() {
             <p style={{ fontSize: 11, color: '#7ab0ff', letterSpacing: 3, marginBottom: 16 }}>
               ARE YOU AN ARTIST?
             </p>
-            <h2 style={{ fontSize: 48, fontWeight: 800, color: '#fff', marginBottom: 16, lineHeight: 1.1 }}>
+            <h2 className="ze-page-title" style={{ fontSize: 48, fontWeight: 800, color: '#fff', marginBottom: 16, lineHeight: 1.1 }}>
               Get Your Music On
               <br />
               <span style={{ color: '#1a6fff' }}>Zero Entertainment</span>
@@ -60,10 +59,10 @@ export default function Footer() {
       </section>
 
       {/* Footer */}
-      <footer style={{ background: '#030a14', borderTop: '1px solid rgba(26,111,255,0.1)', padding: '60px 40px 30px' }}>
+      <footer className="ze-section-sm" style={{ background: '#030a14', borderTop: '1px solid rgba(26,111,255,0.1)', paddingBottom: 30 }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 48, marginBottom: 48 }}>
+          <div className="ze-footer-grid" style={{ marginBottom: 48 }}>
 
             {/* Brand */}
             <div>

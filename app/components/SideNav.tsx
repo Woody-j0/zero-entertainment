@@ -73,8 +73,8 @@ export default function SideNav({ isOpen, onClose }: SideNavProps) {
       <div style={{
         position: 'fixed',
         top: 0, left: 0,
-        width: 300,
-        height: '100%',
+        width: 'min(300px, 86vw)',
+        height: '100dvh',
         background: '#050d1a',
         borderRight: '1px solid rgba(26,111,255,0.15)',
         zIndex: 2001,

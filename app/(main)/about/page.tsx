@@ -39,9 +39,8 @@ export default async function AboutPage() {
       `}</style>
 
       {/* Hero */}
-      <div style={{
+      <div className="ze-section" style={{
         background: 'linear-gradient(135deg, #070f1e, #0a2a5e)',
-        padding: '80px 40px',
         borderBottom: '1px solid rgba(26,111,255,0.2)',
         textAlign: 'center',
         position: 'relative',
@@ -77,7 +76,7 @@ export default async function AboutPage() {
       </div>
 
       {/* Mission */}
-      <section style={{ padding: '80px 40px', background: '#070f1e' }}>
+      <section className="ze-section" style={{ background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 60, alignItems: 'center' }}>
             <div>
@@ -123,7 +122,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Values */}
-      <section style={{ padding: '80px 40px', background: '#050d1a' }}>
+      <section className="ze-section" style={{ background: '#050d1a' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
@@ -154,7 +153,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Team */}
-      <section style={{ padding: '80px 40px', background: '#070f1e' }}>
+      <section className="ze-section" style={{ background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
@@ -206,7 +205,7 @@ export default async function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: '80px 40px', background: '#050d1a' }}>
+      <section className="ze-section" style={{ background: '#050d1a' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{
             background: 'linear-gradient(135deg, #0a2a5e, #0d1f42)',

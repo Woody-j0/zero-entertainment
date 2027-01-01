@@ -375,15 +375,16 @@ export default function RankingsClient({ rankings }: { rankings: RankingEntry[] 
 
         {/* Chart Table */}
         <div
+          className="ze-rankings-scroll"
           style={{
             background: '#081224',
             border: '1px solid rgba(26,111,255,0.22)',
             borderRadius: 18,
-            overflow: 'hidden',
           }}
         >
           {/* Table Header */}
           <div
+            className="ze-rankings-row"
             style={{
               display: 'grid',
               gridTemplateColumns: '70px 100px minmax(220px, 1fr) 130px 110px 80px',
@@ -426,6 +427,7 @@ export default function RankingsClient({ rankings }: { rankings: RankingEntry[] 
               return (
                 <div
                   key={item.id || rankNum}
+                  className="ze-rankings-row"
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '70px 100px minmax(220px, 1fr) 130px 110px 80px',

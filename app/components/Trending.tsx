@@ -95,25 +95,26 @@ export default async function Trending() {
       </div>
 
       {/* Trending Cards */}
-      <section style={{
-        padding: '80px 40px',
+      <section className="ze-section" style={{
         background: '#070f1e',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
           {/* Header */}
-          <div style={{
+          <div className="ze-header-row" style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             marginBottom: 40,
+            flexWrap: 'wrap',
+            gap: 14,
           }}>
             <div>
               <div style={{
                 fontSize: 11, color: '#1a6fff',
                 letterSpacing: 3, marginBottom: 8,
               }}>WHAT'S HOT RIGHT NOW</div>
-              <h2 style={{
+              <h2 className="ze-section-title" style={{
                 fontSize: 36, fontWeight: 800, color: '#fff',
               }}>Trending in Salone</h2>
             </div>
