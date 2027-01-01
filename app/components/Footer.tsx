@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import BrandLogo from './BrandLogo'
 
 export default function Footer() {
   return (
@@ -67,13 +68,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-                <div style={{
-                  width: 38, height: 38, borderRadius: 10,
-                  background: 'linear-gradient(135deg, #1a6fff, #0a3d9e)',
-                  display: 'flex', alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 18, fontWeight: 900, color: '#fff',
-                }}>Z</div>
+                <BrandLogo size={40} alt="Zero Entertainment Logo" />
                 <div>
                   <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 1, color: '#fff' }}>ZERO</div>
                   <div style={{ fontSize: 9, color: '#1a6fff', letterSpacing: 3 }}>ENTERTAINMENT</div>
@@ -121,7 +116,7 @@ export default function Footer() {
               </div>
               {[
                 { label: 'Submit Music', href: '/submit' },
-                { label: 'Advertise', href: '/advertise' },
+                { label: 'Services', href: '/services' },
                 { label: 'Admin Login', href: '/admin' },
                 { label: 'Contact Us', href: '/contact' },
               ].map(item => (

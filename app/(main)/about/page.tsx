@@ -1,40 +1,11 @@
 import Link from 'next/link'
+import { readAboutContent } from '../../lib/aboutStore'
 
-const TEAM = [
-  {
-    name: 'Woody Astarte',
-    role: 'Founder & CEO',
-    bio: 'Artist, entrepreneur and visionary behind Zero Entertainment. Passionate about elevating Sierra Leone culture globally.',
-    emoji: '👑',
-  },
-  {
-    name: 'Content Team',
-    role: 'News & Media',
-    bio: 'A dedicated team of writers and journalists covering everything happening in Sierra Leone entertainment.',
-    emoji: '📰',
-  },
-  {
-    name: 'Music Team',
-    role: 'Music Curation',
-    bio: 'Music lovers and industry insiders handpicking the best Sierra Leone music for our platform.',
-    emoji: '🎵',
-  },
-  {
-    name: 'Fashion Team',
-    role: 'Style & Culture',
-    bio: 'Fashion enthusiasts documenting the vibrant style scene emerging from Freetown and beyond.',
-    emoji: '👗',
-  },
-]
+export const dynamic = 'force-dynamic'
 
-const VALUES = [
-  { icon: '🇸🇱', title: 'Salone First', desc: 'We celebrate Sierra Leone culture, talent and creativity above everything else.' },
-  { icon: '🎯', title: 'Authentic', desc: 'Real stories, real artists, real culture. No fluff, no fake — just pure Salone.' },
-  { icon: '🌍', title: 'Global Vision', desc: 'We believe Sierra Leone entertainment deserves a global stage and we are building it.' },
-  { icon: '🤝', title: 'Community', desc: 'We exist to serve the Sierra Leone creative community and help artists grow.' },
-]
+export default async function AboutPage() {
+  const content = await readAboutContent()
 
-export default function AboutPage() {
   return (
     <div style={{ background: '#050d1a', minHeight: '100vh' }}>
       <style>{`
@@ -92,13 +63,13 @@ export default function AboutPage() {
             <span style={{ color: '#fff' }}>Entertainment</span>
           </h1>
           <p style={{ fontSize: 18, color: '#6a8aaa', lineHeight: 1.8, maxWidth: 600, margin: '0 auto 40px' }}>
-            We are Sierra Leone's premier entertainment platform — built by Salone people, for Salone people and the world.
+            {content.heroSubtitle}
           </p>
           <div style={{ display: 'flex', gap: 40, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {[['2025', 'Founded'], ['500+', 'Artists'], ['10K+', 'Monthly Readers'], ['6', 'Content Categories']].map(([num, label]) => (
-              <div key={label}>
-                <div style={{ fontSize: 28, fontWeight: 800, color: '#1a6fff' }}>{num}</div>
-                <div style={{ fontSize: 11, color: '#4a6a8a', letterSpacing: 1 }}>{label.toUpperCase()}</div>
+            {content.stats.map(stat => (
+              <div key={stat.label}>
+                <div style={{ fontSize: 28, fontWeight: 800, color: '#1a6fff' }}>{stat.num}</div>
+                <div style={{ fontSize: 11, color: '#4a6a8a', letterSpacing: 1 }}>{stat.label.toUpperCase()}</div>
               </div>
             ))}
           </div>
@@ -108,19 +79,19 @@ export default function AboutPage() {
       {/* Mission */}
       <section style={{ padding: '80px 40px', background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 60, alignItems: 'center' }}>
             <div>
               <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 12 }}>
                 OUR MISSION
               </div>
               <h2 style={{ fontSize: 40, fontWeight: 800, color: '#fff', marginBottom: 20, lineHeight: 1.2 }}>
-                Putting Sierra Leone Entertainment On The World Map
+                {content.missionTitle}
               </h2>
               <p style={{ fontSize: 15, color: '#6a8aaa', lineHeight: 1.9, marginBottom: 20 }}>
-                Zero Entertainment was born from a simple belief — Sierra Leone has world class talent, culture and creativity that deserves a world class platform to showcase it.
+                {content.missionParagraph1}
               </p>
               <p style={{ fontSize: 15, color: '#6a8aaa', lineHeight: 1.9, marginBottom: 32 }}>
-                From music to fashion, news to rankings, we cover every corner of Sierra Leone entertainment with passion, authenticity and pride. We are not just a website — we are a movement.
+                {content.missionParagraph2}
               </p>
               <Link href="/contact" style={{
                 display: 'inline-block',
@@ -141,10 +112,10 @@ export default function AboutPage() {
             }}>
               <div style={{ fontSize: 80, marginBottom: 24 }}>🇸🇱</div>
               <h3 style={{ fontSize: 24, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
-                Made in Sierra Leone
+                {content.madeInTitle}
               </h3>
               <p style={{ fontSize: 14, color: '#6a8aaa', lineHeight: 1.7 }}>
-                Every article, every review, every ranking — created with love and pride for our beautiful country and its incredible people.
+                {content.madeInDesc}
               </p>
             </div>
           </div>
@@ -163,7 +134,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
-            {VALUES.map(value => (
+            {content.values.map(value => (
               <div key={value.title} className="value-card" style={{
                 background: 'linear-gradient(135deg, rgba(26,111,255,0.06), rgba(5,13,26,0.9))',
                 border: '1px solid rgba(26,111,255,0.1)',
@@ -194,21 +165,30 @@ export default function AboutPage() {
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
-            {TEAM.map(member => (
+            {content.team.map(member => (
               <div key={member.name} className="team-card" style={{
                 background: 'linear-gradient(135deg, rgba(26,111,255,0.06), rgba(5,13,26,0.9))',
                 border: '1px solid rgba(26,111,255,0.12)',
                 borderRadius: 20, padding: 32, textAlign: 'center',
               }}>
                 <div style={{
-                  width: 80, height: 80, borderRadius: 20,
+                  width: 88, height: 88, borderRadius: 20,
+                  overflow: 'hidden',
                   background: 'linear-gradient(135deg, #1a6fff22, #0a3d9e44)',
                   border: '2px solid rgba(26,111,255,0.3)',
                   display: 'flex', alignItems: 'center',
                   justifyContent: 'center', fontSize: 36,
                   margin: '0 auto 20px',
                 }}>
-                  {member.emoji}
+                  {member.image_url ? (
+                    <img
+                      src={member.image_url}
+                      alt={member.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  ) : (
+                    member.emoji
+                  )}
                 </div>
                 <h3 style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 4 }}>
                   {member.name}
@@ -235,10 +215,10 @@ export default function AboutPage() {
             textAlign: 'center',
           }}>
             <h2 style={{ fontSize: 40, fontWeight: 800, color: '#fff', marginBottom: 16 }}>
-              Join The Movement
+              {content.ctaTitle}
             </h2>
             <p style={{ fontSize: 16, color: '#6a8aaa', maxWidth: 500, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Whether you are an artist, journalist, designer or just a fan — there is a place for you at Zero Entertainment.
+              {content.ctaDesc}
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/submit" style={{
@@ -260,7 +240,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
     </div>
   )
 }

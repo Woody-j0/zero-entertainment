@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import BrandLogo from './BrandLogo'
 
 const WORDS = [
   'Sierra Leone Entertainment',
@@ -118,24 +119,15 @@ export default function Hero() {
         <div className="floating" style={{
           position: 'absolute',
           right: '8%',
-          top: '20%',
-          width: 340,
-          height: 340,
+          top: '18%',
+          width: 320,
+          height: 320,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <img
-            src="/zero-entertainment-logo.svg"
-            alt="Zero Entertainment Brand Logo"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              filter: 'drop-shadow(0 0 35px rgba(26, 111, 255, 0.5))',
-            }}
-          />
+          <BrandLogo size={300} variant="hero" alt="Zero Entertainment Brand Logo" />
         </div>
 
         {/* Main content */}

@@ -1,0 +1,33 @@
+{
+  "siteName": "ZERO ENTERTAINMENT",
+  "tagline": "Sierra Leone's #1 Entertainment Hub",
+  "announcementEnabled": false,
+  "announcementText": "King Boss La  visit the Ambassador at Large for Remembrance and Memorialization. en the Ambassador sef don endorse the show, J6 no distractions ticket on sales soon…",
+  "announcementLink": "https://scontent.ffna3-1.fna.fbcdn.net/v/t39.30808-6/980354021_2425608151177694_117329467528801184_n.jpg?stp=dst-jpg_tt6&cstp=mx720x826&ctp=s720x826&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Xp_dJxoNDGYQ7kNvwFc5SKP&_nc_oc=AdrlMIwGX_DTQfCu5YBIr2jT0fawu-aR6J18RCN1ThZmo9cQEIQevhXySL6nF7NbM-E&_nc_zt=23&_nc_ht=scontent.ffna3-1.fna&_nc_gid=oyVKH9p3hukEOTKMbXauXg&_nc_ss=7b3a8&oh=00_AQa5d3mhAa60LMLMO5sAVfkBo40LF3RXEzbKWQkp5nErxw&oe=6B38F7C7",
+  "maintenanceMode": false,
+  "maintenanceMessage": "Zero Entertainment is currently undergoing scheduled maintenance. We will be back shortly!",
+  "heroBadge": "SIERRA LEONE'S #1 ENTERTAINMENT HUB",
+  "heroSubtitle": "Your ultimate destination for Sierra Leone music, trending entertainment news, artist profiles, beat store, and cultural events.",
+  "contactEmail": "contactzeroent24@gmail.com",
+  "contactPhone": "+232 32327700",
+  "location": "Freetown, Sierra Leone",
+  "instagramUrl": "https://www.instagram.com/zer0ent__?gwpx=djB6Z2loZnRwZm4w&utm_source=qr",
+  "facebookUrl": "https://www.facebook.com/share/1HKrmfbeTU/?mibextid=wwXIfr",
+  "youtubeUrl": "https://youtube.com/@zer0ent_1?si=ttbMpvEjtV3QDFWH",
+  "tiktokUrl": "https://www.tiktok.com/@zer0ent_?_r=1&_t=ZS-9C102WmfGdT",
+  "sections": {
+    "trending": true,
+    "music": true,
+    "videos": true,
+    "rankings": true,
+    "news": true,
+    "coverage": true,
+    "sports": true,
+    "events": true,
+    "fashion": true,
+    "services": true,
+    "about": true,
+    "contact": true,
+    "artists": true
+  }
+}

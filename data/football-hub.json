@@ -1,0 +1,1215 @@
+{
+  "nationalTeam": {
+    "name": "Sierra Leone National Football Team",
+    "nickname": "Leone Stars",
+    "coach": "Amidu Karim",
+    "formation": "4-3-3",
+    "homeStadium": "Bo Stadium / Samuel Kanyon Doe",
+    "startingXI": [
+      {
+        "number": 1,
+        "name": "Mohamed Nabal Kamara",
+        "position": "GK",
+        "club": "East End Lions"
+      },
+      {
+        "number": 2,
+        "name": "Osman Kakay",
+        "position": "DF",
+        "club": "Boavista"
+      },
+      {
+        "number": 5,
+        "name": "Steven Caulker",
+        "position": "DF",
+        "club": "Keciorengucu"
+      },
+      {
+        "number": 15,
+        "name": "Abdul Jarju Kabia",
+        "position": "DF",
+        "club": "Bo Rangers"
+      },
+      {
+        "number": 3,
+        "name": "Emmanuel Samadia",
+        "position": "DF",
+        "club": "Hartford Athletic"
+      },
+      {
+        "number": 6,
+        "name": "Mohamed Medo Kamara",
+        "position": "MF",
+        "club": "Ports Authority"
+      },
+      {
+        "number": 8,
+        "name": "Alhassan Koroma",
+        "position": "MF",
+        "club": "Al-Shahaniya"
+      },
+      {
+        "number": 10,
+        "name": "Mustapha Bundu",
+        "position": "MF",
+        "club": "Plymouth Argyle"
+      },
+      {
+        "number": 7,
+        "name": "Augustus Kargbo",
+        "position": "FW",
+        "club": "Blackburn Rovers"
+      },
+      {
+        "number": 11,
+        "name": "Amadou Bakayoko",
+        "position": "FW",
+        "club": "Hokkaido Consadole"
+      },
+      {
+        "number": 9,
+        "name": "Kei Kamara",
+        "position": "FW",
+        "club": "Los Angeles FC"
+      }
+    ]
+  },
+  "clubs": [
+    {
+      "id": "bo-rangers",
+      "name": "Bo Rangers FC",
+      "shortName": "BOR",
+      "city": "Bo",
+      "stadium": "Southern Arena, Bo",
+      "founded": "1954",
+      "colors": [
+        "#16a34a",
+        "#facc15"
+      ],
+      "bio": "Reigning powerhouse from Bo and multi-time Sierra Leone Premier League champions, playing at the modern Southern Arena.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Bo Rangers GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Bo Rangers RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bo Rangers CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Bo Rangers CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Bo Rangers LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Bo Rangers CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bo Rangers CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Bo Rangers CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Bo Rangers RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Bo Rangers LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Bo Rangers ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/KMLMrBBr-plXkHuJk.png"
+    },
+    {
+      "id": "east-end-lions",
+      "name": "East End Lions FC",
+      "shortName": "EEL",
+      "city": "Freetown",
+      "stadium": "Trade Centre Field",
+      "founded": "1928",
+      "colors": [
+        "#dc2626",
+        "#111827"
+      ],
+      "bio": "One of Sierra Leone’s oldest and most decorated clubs (\"The Killers\"), boasting a fierce Freetown fanbase and rich title history.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "East End Lions GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "East End Lions RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "East End Lions CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "East End Lions CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "East End Lions LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "East End Lions CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "East End Lions CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "East End Lions CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "East End Lions RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "East End Lions LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "East End Lions ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/jg0DTsg5-xbGepqlg.png"
+    },
+    {
+      "id": "mighty-blackpool",
+      "name": "Mighty Blackpool FC",
+      "shortName": "MBP",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "1923",
+      "colors": [
+        "#1d4ed8",
+        "#ffffff"
+      ],
+      "bio": "Founded in 1923, Mighty Blackpool (\"Tiss Tass\") is the oldest club in Sierra Leone with a legendary championship pedigree.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Mighty Blackpool GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Mighty Blackpool RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Mighty Blackpool CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Mighty Blackpool CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Mighty Blackpool LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Mighty Blackpool CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Mighty Blackpool CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Mighty Blackpool CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Mighty Blackpool RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Mighty Blackpool LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Mighty Blackpool ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/zmlX7aEG-Objh60A5.png"
+    },
+    {
+      "id": "fc-kallon",
+      "name": "FC Kallon",
+      "shortName": "FCK",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "2002",
+      "colors": [
+        "#15803d",
+        "#ffffff"
+      ],
+      "bio": "Owned by Sierra Leone legend Mohamed Kallon, renowned for developing top youth prospects and playing attacking football.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "FC Kallon GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "FC Kallon RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "FC Kallon CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "FC Kallon CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "FC Kallon LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "FC Kallon CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "FC Kallon CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "FC Kallon CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "FC Kallon RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "FC Kallon LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "FC Kallon ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/pG9ZPsCr-IciwOSVc.png"
+    },
+    {
+      "id": "bhantal-fc",
+      "name": "Bhantal FC",
+      "shortName": "BHA",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "2018",
+      "colors": [
+        "#0284c7",
+        "#f59e0b"
+      ],
+      "bio": "Ambitious Freetown contenders known for disciplined pressing, rapid rise in the top flight, and strong title challenges.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Bhantal GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Bhantal RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bhantal CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Bhantal CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Bhantal LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Bhantal CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bhantal CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Bhantal CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Bhantal RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Bhantal LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Bhantal ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/p26aYMYA-z1W3PxKO.png"
+    },
+    {
+      "id": "ports-authority",
+      "name": "Ports Authority FC",
+      "shortName": "POR",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "1965",
+      "colors": [
+        "#1e40af",
+        "#fbbf24"
+      ],
+      "bio": "Historic institutional club (\"Waterfront Boys\") with multiple Premier League titles and continental appearances.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Ports Authority GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Ports Authority RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Ports Authority CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Ports Authority CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Ports Authority LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Ports Authority CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Ports Authority CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Ports Authority CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ports Authority RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Ports Authority LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Ports Authority ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/OCfUrdZA-pMvGnnvD.png"
+    },
+    {
+      "id": "diamond-stars",
+      "name": "Diamond Stars FC",
+      "shortName": "DIA",
+      "city": "Kono",
+      "stadium": "Koidu Town Field",
+      "founded": "1954",
+      "colors": [
+        "#0ea5e9",
+        "#1e293b"
+      ],
+      "bio": "Pride of Kono District (\"The Killers of Kono\"), two-time national champions with passionate eastern support.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Diamond Stars GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Diamond Stars RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Diamond Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Diamond Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diamond Stars LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Diamond Stars CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Diamond Stars CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Diamond Stars CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Diamond Stars RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Diamond Stars LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Diamond Stars ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/4pSpEmyS-OOooOxWR.png"
+    },
+    {
+      "id": "bai-bureh-warriors",
+      "name": "Bai Bureh Warriors",
+      "shortName": "BBW",
+      "city": "Port Loko",
+      "stadium": "Port Loko Field",
+      "founded": "2008",
+      "colors": [
+        "#b91c1c",
+        "#facc15"
+      ],
+      "bio": "Representing Port Loko District, famous for physical resilience and strong home performances.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Bai Bureh GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Bai Bureh RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bai Bureh CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Bai Bureh CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Bai Bureh LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Bai Bureh CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bai Bureh CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Bai Bureh CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Bai Bureh RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Bai Bureh LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Bai Bureh ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/jHWo6vjl-KpfGZGOT.png"
+    },
+    {
+      "id": "wusum-stars",
+      "name": "Wusum Stars",
+      "shortName": "WUS",
+      "city": "Makeni",
+      "stadium": "Wusum Field, Makeni",
+      "founded": "1980",
+      "colors": [
+        "#16a34a",
+        "#ffffff"
+      ],
+      "bio": "Northern Province’s flagship club from Makeni, competing fiercely in the Sierra Leone Premier League.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Wusum Stars GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Wusum Stars RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Wusum Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Wusum Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Wusum Stars LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Wusum Stars CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Wusum Stars CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Wusum Stars CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Wusum Stars RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Wusum Stars LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Wusum Stars ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/dU7XxCYg-CYqzqAY3.png"
+    },
+    {
+      "id": "slifa",
+      "name": "Waterloo",
+      "shortName": "W",
+      "city": "Freetown",
+      "stadium": "SLIFA Complex",
+      "founded": "2014",
+      "colors": [
+        "#2563eb",
+        "#f97316"
+      ],
+      "bio": "Youth-focused academy club promoting technical football and exporting Sierra Leonean talent abroad.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "SLIFA GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "SLIFA RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "SLIFA CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "SLIFA CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "SLIFA LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "SLIFA CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "SLIFA CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "SLIFA CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "SLIFA RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "SLIFA LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "SLIFA ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/lp6ciPeM-OUtpdani.png"
+    },
+    {
+      "id": "wilberforce-strikers",
+      "name": "Wilberforce Strikers",
+      "shortName": "WIL",
+      "city": "Freetown",
+      "stadium": "Parade Grounds",
+      "founded": "2010",
+      "colors": [
+        "#7c3aed",
+        "#ffffff"
+      ],
+      "bio": "Western Area club known for pacey wingers and competitive Freetown derbies.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Wilberforce GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Wilberforce RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Wilberforce CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Wilberforce CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Wilberforce LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Wilberforce CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Wilberforce CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Wilberforce CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Wilberforce RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Wilberforce LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Wilberforce ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/zsY16Zg5-OU016yOB.png"
+    },
+    {
+      "id": "old-edwardians",
+      "name": "Old Edwardians FC",
+      "shortName": "OLD",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "1950",
+      "colors": [
+        "#1e3a8a",
+        "#facc15"
+      ],
+      "bio": "Historic club (\"Maypark Boys\") rooted in St. Edward’s Secondary School heritage with FA Cup & League pedigree.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Old Edwardians GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Old Edwardians RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Old Edwardians CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Old Edwardians CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Old Edwardians LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Old Edwardians CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Old Edwardians CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Old Edwardians CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Old Edwardians RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Old Edwardians LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Old Edwardians ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/YBHaA7h5-fTulyhCs.png"
+    },
+    {
+      "id": "luawa-fc",
+      "name": "Kamboi Eagles",
+      "shortName": "KE",
+      "city": "Kailahun",
+      "stadium": "Kailahun Field",
+      "founded": "2017",
+      "colors": [
+        "#059669",
+        "#fde047"
+      ],
+      "bio": "Representing Kailahun District in the top flight with gritty, counter-attacking football.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Luawa GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Luawa RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Luawa CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Luawa CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Luawa LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Luawa CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Luawa CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Luawa CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Luawa RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Luawa LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Luawa ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/Oz5QP1Ar-pMvGnnvD.png"
+    },
+    {
+      "id": "bullom-stars",
+      "name": "Bullom Stars FC",
+      "shortName": "BUL",
+      "city": "Lungi",
+      "stadium": "Lungi Field",
+      "founded": "2016",
+      "colors": [
+        "#0369a1",
+        "#ffffff"
+      ],
+      "bio": "Lungi-based Premier League side bringing top-tier football to Kaffu Bullom.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Bullom Stars GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Bullom Stars RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bullom Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Bullom Stars CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Bullom Stars LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Bullom Stars CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bullom Stars CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Bullom Stars CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Bullom Stars RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Bullom Stars LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Bullom Stars ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/Yc5lFXBr-hUp4W93A.png"
+    },
+    {
+      "id": "freetown-city",
+      "name": "Western United",
+      "shortName": "WU",
+      "city": "Freetown",
+      "stadium": "Approved School Field",
+      "founded": "1961",
+      "colors": [
+        "#dc2626",
+        "#ffffff"
+      ],
+      "bio": "Capital city side with deep community roots and decades of top-division competition.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Freetown City GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Freetown City RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Freetown City CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Freetown City CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Freetown City LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Freetown City CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Freetown City CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Freetown City CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Freetown City RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Freetown City LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Freetown City ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/AkBbsRGG-4WbZQx0b.png"
+    },
+    {
+      "id": "abacha-city",
+      "name": "Ports Authority",
+      "shortName": "PA",
+      "city": "Freetown",
+      "stadium": "Parade Grounds",
+      "founded": "2019",
+      "colors": [
+        "#ea580c",
+        "#0f172a"
+      ],
+      "bio": "Vibrant Freetown side representing the energetic central market district.",
+      "startingXI": [
+        {
+          "number": 1,
+          "name": "Abacha City GK",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Abacha City RB",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Abacha City CB",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Abacha City CB",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Abacha City LB",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Abacha City CDM",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Abacha City CM",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Abacha City CAM",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Abacha City RW",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Abacha City LW",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Abacha City ST",
+          "position": "FW"
+        }
+      ],
+      "badge_url": "https://static.flashscore.com/res/image/data/OCfUrdZA-pMvGnnvD.png"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import SocialPhoneFeed from './SocialPhoneFeed'
 
 const SECTIONS = [
   { icon: '🎵', label: 'Music', href: '/music', desc: 'Latest releases and singles from SL artists' },
@@ -77,64 +78,19 @@ export default function Explore() {
 
       <section style={{ padding: '80px 40px', background: '#050d1a' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div style={{ marginBottom: 40 }}>
+          <div style={{ marginBottom: 40, textAlign: 'center' }}>
             <p style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
-              STAY CONNECTED
+              STAY CONNECTED • TIKTOK, FACEBOOK &amp; YOUTUBE
             </p>
-            <h2 style={{ fontSize: 36, fontWeight: 800, color: '#fff' }}>
-              Latest From Facebook
+            <h2 style={{ fontSize: 36, fontWeight: 800, color: '#fff', marginBottom: 10 }}>
+              Zero Entertainment Social Hub
             </h2>
+            <p style={{ fontSize: 14.5, color: '#6a8aaa', maxWidth: 580, margin: '0 auto' }}>
+              Scroll inside any phone to view our latest TikTok, Facebook, and YouTube posts. Click any video to watch directly on our official account.
+            </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
-            {POSTS.map(post => (
-              <div
-                key={post.id}
-                style={{
-                  background: 'rgba(24,119,242,0.06)',
-                  border: '1px solid rgba(24,119,242,0.15)',
-                  borderRadius: 20,
-                  padding: 28,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                  <div style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 12,
-                    background: '#1877f2',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                    fontWeight: 900,
-                    fontSize: 20,
-                  }}>
-                    Z
-                  </div>
-                  <div>
-                    <p style={{ fontSize: 13, fontWeight: 700, color: '#e8f0ff' }}>
-                      Zero Entertainment SL
-                    </p>
-                    <p style={{ fontSize: 11, color: '#3a6a9a' }}>
-                      {post.time}
-                    </p>
-                  </div>
-                </div>
-                <p style={{ fontSize: 14, color: '#8aaac8', lineHeight: 1.7, marginBottom: 20 }}>
-                  {post.content}
-                </p>
-                <div style={{ display: 'flex', gap: 20, paddingTop: 16, borderTop: '1px solid rgba(26,111,255,0.1)' }}>
-                  <span style={{ fontSize: 12, color: '#3a6a9a' }}>
-                    Likes: {post.likes}
-                  </span>
-                  <span style={{ fontSize: 12, color: '#3a6a9a' }}>
-                    Comments: {post.comments}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SocialPhoneFeed showHubLink />
         </div>
       </section>
 

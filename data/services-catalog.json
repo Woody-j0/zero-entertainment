@@ -1,0 +1,154 @@
+[
+  {
+    "id": "music-distribution",
+    "icon": "🎵",
+    "title": "Music Distribution",
+    "summary": "Release your music globally on Spotify, Apple Music, YouTube Music, Audiomack & more. We also assist with existing Amuse, TuneCore, Ditto, and DistroKid accounts.",
+    "packages": [
+      {
+        "label": "SINGLE DISTRIBUTION (Distributing your music with you managing your account)",
+        "price": "NLE 3,000"
+      },
+      {
+        "label": "SINGLE DISTRIBUTION (Distributing your music + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 4,000"
+      },
+      {
+        "label": "SINGLE DISTRIBUTION (Distributing your music + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 5,000"
+      },
+      {
+        "label": "EP DISTRIBUTION (Distributing your EP with you managing your account)",
+        "price": "NLE 6,000"
+      },
+      {
+        "label": "EP DISTRIBUTION (Distributing your EP + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 8,000"
+      },
+      {
+        "label": "EP DISTRIBUTION (Distributing your EP + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 10,000"
+      },
+      {
+        "label": "ALBUM DISTRIBUTION (Distributing your Album with you managing your account)",
+        "price": "NLE 12,000"
+      },
+      {
+        "label": "ALBUM DISTRIBUTION (Distributing your Album + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 14,000"
+      },
+      {
+        "label": "ALBUM DISTRIBUTION (Distributing your EP + claiming your streaming profiles with you managing your account)",
+        "price": "NLE 15,000"
+      }
+    ],
+    "note": "-- {WHATSAPP CONTACT: +23232327700/+23232445123} -- We can provide assistance with platforms such as: <TuneCore> <DistroKid> <Ditto Music> <Amuse> "
+  },
+  {
+    "id": "website-development",
+    "icon": "💻",
+    "title": "Website Development",
+    "summary": "Custom, professional websites for businesses, brands, artists, e-commerce, portfolios, NGOs, schools, and entertainment platforms.",
+    "packages": [
+      {
+        "label": "Booking Fee (Project Consultation)",
+        "price": "NLE 50"
+      },
+      {
+        "label": "STARTER WEBSITE - [FOR: Individual, Small businesses, Small organizations, Personal brands, Freelancers, Startups]",
+        "price": "NLE 3,000 - NLE 4,000"
+      },
+      {
+        "label": "BUSINESS WEBSITE - [FOR: Professional Artists, Companies, NGOs, Schools, Churches, Growing businesses]",
+        "price": "NLE 5,000 - NLE 6,000"
+      },
+      {
+        "label": "PROFESSIONAL/PREMIUM WEBSITE - [FOR: Record labels, Entertainment companies, Large businesses, Corporate organizations, Educational institutions]",
+        "price": "NLE 7,000 - NLE 10,000"
+      }
+    ],
+    "note": "-- {WHATSAPP CONTACT: +23232327700/+23232445123} -- Based on the type of website you want/package, 'final pricing negotiable'"
+  },
+  {
+    "id": "studio-sessions",
+    "icon": "🎙️",
+    "title": "Studio Sessions",
+    "summary": "Industry-standard vocal recording, mixtape production, mixing, and mastering services tailored for artists.",
+    "packages": [
+      {
+        "label": "Studio Session (Booking Fee)",
+        "price": "NLE 100"
+      },
+      {
+        "label": "Mixtape Recording",
+        "price": "NLE 500"
+      },
+      {
+        "label": "Mixing & Mastering",
+        "price": "NLE 500"
+      }
+    ]
+  },
+  {
+    "id": "promotion",
+    "icon": "📣",
+    "title": "Music / Video Promotion",
+    "summary": "Promote your music, videos, events, and brand across Zero Entertainment platforms and partner networks.",
+    "packages": [
+      {
+        "label": "Single Post ",
+        "price": "NLE 500"
+      },
+      {
+        "label": "Weekly Promotion [4-posts spread throughout the week]",
+        "price": "NLE 2,000"
+      },
+      {
+        "label": "Monthly Promotion [16-posts spread strategically across the month]",
+        "price": "NLE 8,000"
+      }
+    ],
+    "note": "-- {WHATSAPP CONTACT: +23232327700/+23232445123} -- All packages cover both Facebook and TikTok (PLEASE LET US KNOW WHICH PACKAGE WORKS BEST FOR YOUR BUDGET & PROMOTIONAL NEEDS SO WE CAN DICUSS THE NEXT STEPS)"
+  },
+  {
+    "id": "interview-podcast",
+    "icon": "🎧",
+    "title": "Interview / Podcast",
+    "summary": "Share your story and connect with audiences on our outdoor interview series or podcast platform.",
+    "packages": [
+      {
+        "label": "Outdoor Interview (Booking Fee: NLE 50)",
+        "price": "NLE 500"
+      },
+      {
+        "label": "Live Stream Feature (Booking Fee: NLE 50)",
+        "price": "NLE 500"
+      }
+    ]
+  },
+  {
+    "id": "event-coverage",
+    "icon": "📸",
+    "title": "Event Coverage",
+    "summary": "Full media coverage for concerts, boxing, parties, weddings, corporate events, and cultural showcases.",
+    "note": "Final pricing is negotiable based on the event and location.",
+    "packages": [
+      {
+        "label": "Event Coverage (Booking Fee: NLe 100)",
+        "price": "NLE 20,000"
+      }
+    ]
+  },
+  {
+    "id": "social-media",
+    "icon": "📱",
+    "title": "Social Media Management",
+    "summary": "End-to-end social media strategy, content posting, audience growth, and account management.",
+    "packages": [
+      {
+        "label": "Monthly Management (Booking Fee: NLe 100)",
+        "price": "NLE 2,500.00"
+      }
+    ]
+  }
+]

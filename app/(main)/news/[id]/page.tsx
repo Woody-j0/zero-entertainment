@@ -90,7 +90,22 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
       </div>
 
       {/* Content Section */}
-      <div style={{ maxWidth: 800, margin: '60px auto 0', padding: '0 40px' }}>
+      <div style={{ maxWidth: 800, margin: '48px auto 0', padding: '0 40px' }}>
+        {article.cover_url && (
+          <div style={{
+            marginBottom: 36,
+            borderRadius: 20,
+            overflow: 'hidden',
+            border: '1px solid rgba(26,111,255,0.22)',
+            maxHeight: 440,
+          }}>
+            <img
+              src={article.cover_url}
+              alt={article.title}
+              style={{ width: '100%', height: '100%', maxHeight: 440, objectFit: 'cover', display: 'block' }}
+            />
+          </div>
+        )}
         <div style={{
           fontSize: 17,
           color: '#9db4d8',

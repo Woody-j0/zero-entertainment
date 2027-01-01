@@ -1,106 +1,329 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { supabaseServer } from '../lib/supabaseServer'
+import { ADMIN_THEME, adminFetch, cardStyle } from './_lib/adminClient'
 
-export const dynamic = 'force-dynamic'
+interface DashboardStats {
+  articles: number
+  songs: number
+  artists: number
+  rankings: number
+  recentArticles: any[]
+  maintenanceMode: boolean
+  announcementEnabled: boolean
+}
 
-const QUICK_ACTIONS = [
-  { label: 'Write News', href: '/admin/posts/create' },
-  { label: 'Add Music', href: '/admin/music' },
-  { label: 'Add Artist', href: '/admin/post/artist' },
-  { label: 'Update Rankings', href: '/admin/post/rankings' },
-]
+export default function AdminOverviewPage() {
+  const [stats, setStats] = useState<DashboardStats>({
+    articles: 0,
+    songs: 0,
+    artists: 0,
+    rankings: 0,
+    recentArticles: [],
+    maintenanceMode: false,
+    announcementEnabled: false,
+  })
+  const [loading, setLoading] = useState(true)
 
-export default async function AdminDashboardPage() {
-  // Fetch real-time metrics
-  const [
-    { count: totalPosts },
-    { count: totalArtists },
-    { count: totalSongs },
-    { data: recentPosts }
-  ] = await Promise.all([
-    supabaseServer.from('articles').select('*', { count: 'exact', head: true }),
-    supabaseServer.from('artists').select('*', { count: 'exact', head: true }),
-    supabaseServer.from('songs').select('*', { count: 'exact', head: true }),
-    supabaseServer.from('articles').select('*').order('created_at', { ascending: false }).limit(3)
-  ])
+  useEffect(() => {
+    let cancelled = false
 
-  const STATS = [
-    { label: 'Total Posts', value: totalPosts || 0, change: 'All time articles' },
-    { label: 'Total Artists', value: totalArtists || 0, change: 'Registered profiles' },
-    { label: 'Songs Submitted', value: totalSongs || 0, change: 'Tracks available' },
-    { label: 'Monthly Visitors', value: '10,240', change: '+18% this month (demo)' },
+    const safeGet = async (url: string) => {
+      try {
+        return await adminFetch<any>(url)
+      } catch {
+        return { data: [] }
+      }
+    }
+
+    const load = async () => {
+      const [
+        articlesRes,
+        songsRes,
+        artistsRes,
+        rankingsRes,
+        settingsRes,
+      ] = await Promise.all([
+        safeGet('/api/articles'),
+        safeGet('/api/songs'),
+        safeGet('/api/artists'),
+        safeGet('/api/rankings'),
+        safeGet('/api/site-settings'),
+      ])
+
+      if (cancelled) return
+
+      const articles = Array.isArray(articlesRes?.data) ? articlesRes.data : []
+      const songs = Array.isArray(songsRes?.data) ? songsRes.data : []
+      const artists = Array.isArray(artistsRes?.data) ? artistsRes.data : []
+      const rankings = Array.isArray(rankingsRes?.data) ? rankingsRes.data : []
+      const settings = settingsRes?.data || {}
+
+      setStats({
+        articles: articles.length,
+        songs: songs.length,
+        artists: artists.length,
+        rankings: rankings.length,
+        recentArticles: articles.slice(0, 5),
+        maintenanceMode: Boolean(settings.maintenanceMode),
+        announcementEnabled: Boolean(settings.announcementEnabled),
+      })
+      setLoading(false)
+    }
+
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const cards = [
+    { label: 'Articles & News', count: stats.articles, href: '/admin/articles', icon: '📰' },
+    { label: 'Music & Songs', count: stats.songs, href: '/admin/music', icon: '🎵' },
+    { label: 'Artists', count: stats.artists, href: '/admin/artists', icon: '🎤' },
+    { label: 'Top Rankings', count: stats.rankings, href: '/admin/rankings', icon: '🏆' },
+  ]
+
+  const publicLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'Trending', href: '/trending' },
+    { label: 'News', href: '/news' },
+    { label: 'Music', href: '/music' },
+    { label: 'Artists', href: '/artists' },
+    { label: 'Rankings', href: '/rankings' },
+    { label: 'Coverage', href: '/coverage' },
+    { label: 'Sports', href: '/sports' },
+    { label: 'Events', href: '/events' },
+    { label: 'Fashion', href: '/fashion' },
+    { label: 'Videos', href: '/videos' },
+    { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ]
 
   return (
-    <div style={{ display: 'grid', gap: 28 }}>
-      <section style={{ display: 'grid', gap: 20 }}>
+    <div style={{ display: 'grid', gap: 24 }}>
+      {/* Header */}
+      <div
+        style={{
+          ...cardStyle,
+          background: 'linear-gradient(135deg, rgba(26,111,255,0.18), rgba(10,21,38,0.95))',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 16,
+        }}
+      >
         <div>
-          <p style={{ fontSize: 14, color: '#6a8aaa', marginBottom: 8 }}>Welcome back, admin.</p>
-          <h1 style={{ fontSize: 32, fontWeight: 800, color: '#fff', margin: 0 }}>Zero Entertainment content control</h1>
-          <p style={{ fontSize: 15, color: '#9db4d8', maxWidth: 720, marginTop: 12 }}>
-            Use the admin panel to publish news, update artists, manage music releases, and control the front page content feed.
+          <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 2, color: ADMIN_THEME.primary }}>
+            COMMAND CENTER
+          </div>
+          <h1 style={{ fontSize: 28, fontWeight: 800, margin: '4px 0 6px' }}>
+            Zero Entertainment Control Panel
+          </h1>
+          <p style={{ margin: 0, fontSize: 14, color: ADMIN_THEME.textMuted }}>
+            Post articles, songs, artists, rankings, and control site-wide settings.
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18 }}>
-          {STATS.map(stat => (
-            <div key={stat.label} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 20, padding: 24 }}>
-              <div style={{ fontSize: 13, color: '#7da8ff', textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 10 }}>{stat.label}</div>
-              <div style={{ fontSize: 34, fontWeight: 800, color: '#fff' }}>{stat.value}</div>
-              <div style={{ marginTop: 10, fontSize: 13, color: '#8fa4cc' }}>{stat.change}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <Link
+            href="/admin/articles"
+            style={{
+              padding: '10px 16px',
+              borderRadius: 10,
+              background: ADMIN_THEME.primary,
+              color: '#fff',
+              textDecoration: 'none',
+              fontSize: 13,
+              fontWeight: 700,
+            }}
+          >
+            + Post Article
+          </Link>
+          <Link
+            href="/admin/music"
+            style={{
+              padding: '10px 16px',
+              borderRadius: 10,
+              background: 'rgba(255,255,255,0.08)',
+              border: `1px solid ${ADMIN_THEME.border}`,
+              color: '#fff',
+              textDecoration: 'none',
+              fontSize: 13,
+              fontWeight: 600,
+            }}
+          >
+            + Upload Song
+          </Link>
+          <Link
+            href="/admin/settings"
+            style={{
+              padding: '10px 16px',
+              borderRadius: 10,
+              background: 'rgba(255,255,255,0.08)',
+              border: `1px solid ${ADMIN_THEME.border}`,
+              color: '#fff',
+              textDecoration: 'none',
+              fontSize: 13,
+              fontWeight: 600,
+            }}
+          >
+            🎛️ Site Settings
+          </Link>
+        </div>
+      </div>
+
+      {/* Site Status Bar */}
+      <div
+        style={{
+          ...cardStyle,
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 12,
+          padding: '14px 20px',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center', fontSize: 13 }}>
+          <span>
+            Site Status:{' '}
+            <strong style={{ color: stats.maintenanceMode ? ADMIN_THEME.warning : ADMIN_THEME.success }}>
+              {stats.maintenanceMode ? 'Maintenance Mode ON' : 'Live & Online'}
+            </strong>
+          </span>
+          <span>
+            Announcement Banner:{' '}
+            <strong style={{ color: stats.announcementEnabled ? ADMIN_THEME.primary : ADMIN_THEME.textMuted }}>
+              {stats.announcementEnabled ? 'Active' : 'Off'}
+            </strong>
+          </span>
+        </div>
+        <Link
+          href="/admin/settings"
+          style={{ color: '#9ec0ff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}
+        >
+          Configure Website Controls →
+        </Link>
+      </div>
+
+      {/* KPI Grid */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gap: 14,
+        }}
+      >
+        {cards.map(c => (
+          <Link
+            key={c.label}
+            href={c.href}
+            style={{
+              ...cardStyle,
+              textDecoration: 'none',
+              color: 'inherit',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <div style={{ fontSize: 12.5, color: ADMIN_THEME.textMuted, fontWeight: 600 }}>{c.label}</div>
+              <div style={{ fontSize: 28, fontWeight: 800, marginTop: 4 }}>
+                {loading ? '—' : c.count}
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+            <div style={{ fontSize: 28 }}>{c.icon}</div>
+          </Link>
+        ))}
+      </div>
 
-      <section style={{ display: 'grid', gap: 18 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0, color: '#fff' }}>Quick content actions</h2>
-            <p style={{ fontSize: 13, color: '#9db4d8', margin: '6px 0 0' }}>Fast access to the posts and media workflows.</p>
-          </div>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-          {QUICK_ACTIONS.map(action => (
-            <Link key={action.label} href={action.href} style={{ display: 'block', padding: 22, borderRadius: 18, background: 'rgba(26,111,255,0.06)', border: '1px solid rgba(26,111,255,0.12)', textDecoration: 'none', color: '#fff' }}>
-              <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>{action.label}</div>
-              <div style={{ fontSize: 13, color: '#9db4d8' }}>Manage content for the front page and publish live updates.</div>
+      {/* Recent Activity */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 18 }}>
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>Recent Articles</h2>
+            <Link href="/admin/articles" style={{ fontSize: 12.5, color: '#8ab4ff', textDecoration: 'none' }}>
+              Manage All →
             </Link>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ display: 'grid', gap: 18 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0, color: '#fff' }}>Recent content</h2>
-            <p style={{ fontSize: 13, color: '#9db4d8', margin: '6px 0 0' }}>Published and draft items controlled by staff.</p>
           </div>
-        </div>
-
-        <div style={{ borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px 120px 140px', background: 'rgba(255,255,255,0.03)', padding: '18px 22px', color: '#7da8ff', fontSize: 12, letterSpacing: 1 }}>            
-            <span>Title</span>
-            <span>Category</span>
-            <span>Status</span>
-            <span>Date</span>
-          </div>
-          {recentPosts?.map(post => (
-            <div key={post.id} style={{ display: 'grid', gridTemplateColumns: '1fr 150px 120px 140px', padding: '18px 22px', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.05)', background: !post.published ? 'rgba(255, 214, 0, 0.07)' : 'transparent' }}>
-              <span style={{ color: '#eef3ff', fontWeight: 600 }}>{post.title}</span>
-              <span style={{ color: '#9db4d8' }}>{post.category}</span>
-              <span style={{ color: post.published ? '#7bff9e' : '#ffe06a', fontWeight: 700 }}>{post.published ? 'Published' : 'Draft'}</span>
-              <span style={{ color: '#9db4d8' }} suppressHydrationWarning>{new Date(post.created_at).toLocaleDateString('en-US')}</span>
-            </div>
-          ))}
-          {(!recentPosts || recentPosts.length === 0) && (
-            <div style={{ padding: '40px', textAlign: 'center', color: '#6a8aaa' }}>
-              No recent content.
+          {stats.recentArticles.length === 0 ? (
+            <p style={{ fontSize: 13, color: ADMIN_THEME.textMuted, margin: 0 }}>
+              No articles loaded yet. Connect Supabase or post your first article.
+            </p>
+          ) : (
+            <div style={{ display: 'grid', gap: 10 }}>
+              {stats.recentArticles.map((a: any) => (
+                <div
+                  key={a.id}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 10,
+                    background: '#061020',
+                    border: `1px solid ${ADMIN_THEME.borderSubtle}`,
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {a.title}
+                    </div>
+                    <div style={{ fontSize: 11.5, color: ADMIN_THEME.textMuted }}>
+                      {a.category || 'NEWS'} • {a.author || 'Zero Entertainment'}
+                    </div>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      padding: '3px 8px',
+                      borderRadius: 999,
+                      background: a.published ? 'rgba(16,185,129,0.16)' : 'rgba(245,158,11,0.16)',
+                      color: a.published ? '#6ee7b7' : '#fcd34d',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {a.published ? 'Published' : 'Draft'}
+                  </span>
+                </div>
+              ))}
             </div>
           )}
         </div>
-      </section>
+      </div>
+
+      {/* Live Site Pages */}
+      <div style={cardStyle}>
+        <h2 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 12px' }}>Live Website Pages</h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {publicLinks.map(link => (
+            <Link
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              style={{
+                padding: '7px 12px',
+                borderRadius: 8,
+                background: '#061020',
+                border: `1px solid ${ADMIN_THEME.borderSubtle}`,
+                color: '#b8d2f8',
+                fontSize: 12.5,
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              {link.label} ↗
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

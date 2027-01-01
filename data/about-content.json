@@ -1,0 +1,66 @@
+{
+  "heroSubtitle": "We are Sierra Leone's premier entertainment platform — built by Salone people, for Salone people and the world.",
+  "stats": [
+    {
+      "num": "2024",
+      "label": "Founded"
+    },
+    {
+      "num": "500+",
+      "label": "Artists"
+    },
+    {
+      "num": "10K+",
+      "label": "Monthly Readers"
+    },
+    {
+      "num": "6",
+      "label": "Content Categories"
+    }
+  ],
+  "missionTitle": "Putting Sierra Leone Entertainment On The World Map",
+  "missionParagraph1": "Zero Entertainment was born from a simple belief — Sierra Leone has world class talent, culture and creativity that deserves a world class platform to showcase it.",
+  "missionParagraph2": "From music to fashion, news to rankings, we cover every corner of Sierra Leone entertainment with passion, authenticity and pride. We are not just a website — we are a movement.",
+  "madeInTitle": "Made in Sierra Leone",
+  "madeInDesc": "Every article, every review, every ranking — created with love and pride for our beautiful country and its incredible people.",
+  "values": [
+    {
+      "icon": "🇸🇱",
+      "title": "Salone First",
+      "desc": "We celebrate Sierra Leone culture, talent and creativity above everything else."
+    },
+    {
+      "icon": "🎯",
+      "title": "Authentic",
+      "desc": "Real stories, real artists, real culture. No fluff, no fake — just pure Salone."
+    },
+    {
+      "icon": "🌍",
+      "title": "Global Vision",
+      "desc": "We believe Sierra Leone entertainment deserves a global stage and we are building it."
+    },
+    {
+      "icon": "🤝",
+      "title": "Community",
+      "desc": "We exist to serve the Sierra Leone creative community and help artists grow."
+    }
+  ],
+  "team": [
+    {
+      "name": "Alhaji Osman Conteh",
+      "role": "Founder & CEO",
+      "bio": "The Founder and CEO of Zero Entertainment, driven by a passion for entertainment, technology and creativity, with a vision to empower talents and deliver innovative creative solutions.",
+      "emoji": "👑",
+      "image_url": "/uploads/team-1796646644812-230b1f43.jpeg"
+    },
+    {
+      "name": "Joseph Woody Amara",
+      "role": "Managing Director",
+      "bio": "Responsible for overseeing daily operations, coordinating business activities and ensuring the effective execution of Zero Entertainment’s goals and strategic objectives.",
+      "emoji": "👑",
+      "image_url": "/uploads/team-1796646712647-63871bcf.jpg"
+    }
+  ],
+  "ctaTitle": "Join The Movement",
+  "ctaDesc": "Whether you are an artist, journalist, designer or just a fan — there is a place for you at Zero Entertainment."
+}

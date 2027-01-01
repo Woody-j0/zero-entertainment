@@ -4,6 +4,15 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useMusic } from '../../context/MusicContext'
 
+interface StreamingLinks {
+  spotify?: string
+  apple_music?: string
+  audiomack?: string
+  youtube_music?: string
+  boomplay?: string
+  soundcloud?: string
+}
+
 interface Song {
   id: string
   title: string
@@ -16,23 +25,53 @@ interface Song {
   published: boolean
   audio_url?: string
   cover_url?: string
+  streaming_links?: StreamingLinks
   created_at: string
   updated_at: string
 }
 
-const GENRES = ['ALL', 'AFROBEATS', 'HIP-HOP', 'R&B', 'AFRO-FUSION', 'REGGAE', 'POP', 'DANCEHALL']
-
-const SAMPLE_AUDIO_FALLBACKS = [
-  'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-  'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-  'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+const STREAMING_PLATFORMS: {
+  key: keyof StreamingLinks
+  name: string
+  accent: string
+  icon: string
+}[] = [
+  { key: 'spotify', name: 'Spotify', accent: '#1DB954', icon: '🟢' },
+  { key: 'apple_music', name: 'Apple Music', accent: '#FA243C', icon: '🍎' },
+  { key: 'audiomack', name: 'Audiomack', accent: '#FFA200', icon: '🟠' },
+  { key: 'youtube_music', name: 'YouTube Music', accent: '#FF0000', icon: '▶️' },
+  { key: 'boomplay', name: 'Boomplay', accent: '#00D2FF', icon: '🔵' },
+  { key: 'soundcloud', name: 'SoundCloud', accent: '#FF5500', icon: '☁️' },
 ]
 
+const GENRES = [
+  'ALL',
+  'AFROBEATS',
+  'AFROSOUNDS',
+  'AFRO-RUDENESS',
+  'AFRO-FUSION',
+  'SOCA',
+  'BUBU',
+  'AFRO-POP',
+  'HIP-HOP',
+  'R&B',
+  'DANCEHALL',
+  'REGGAE',
+  'AMAPIANO',
+  'GOSPEL',
+  'POP',
+]
+
+function normalizeGenre(value?: string): string {
+  return (value || '').trim().toUpperCase().replace(/\s+/g, '-')
+}
+
 export default function MusicPage() {
-  const { currentSong, isPlaying, playSong, togglePlay } = useMusic()
+  const { currentSong, isPlaying } = useMusic()
   const [songs, setSongs] = useState<Song[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedGenre, setSelectedGenre] = useState('ALL')
+  const [streamingModalSong, setStreamingModalSong] = useState<Song | null>(null)
 
   useEffect(() => {
     async function fetchSongs() {
@@ -51,35 +90,15 @@ export default function MusicPage() {
     fetchSongs()
   }, [])
 
-  // Handle Play Song Click
+  // Handle Song Click: open streaming platform options only (no preview audio)
   const handlePlayClick = (song: Song) => {
-    const audioUrl = song.audio_url || SAMPLE_AUDIO_FALLBACKS[Math.abs(song.title.length) % SAMPLE_AUDIO_FALLBACKS.length]
-    const songPayload = {
-      id: song.id,
-      title: song.title,
-      artist: song.artist,
-      cover_url: song.cover_url || '',
-      audio_url: audioUrl,
-    }
-
-    if (currentSong?.id === song.id) {
-      togglePlay()
-    } else {
-      const formattedQueue = filteredSongs.map(s => ({
-        id: s.id,
-        title: s.title,
-        artist: s.artist,
-        cover_url: s.cover_url || '',
-        audio_url: s.audio_url || SAMPLE_AUDIO_FALLBACKS[Math.abs(s.title.length) % SAMPLE_AUDIO_FALLBACKS.length],
-      }))
-      playSong(songPayload, formattedQueue)
-    }
+    setStreamingModalSong(song)
   }
 
-  // Filter songs by selected genre
+  // Filter songs by selected genre (Music page stays numbered 1..20, separate from Rankings)
   const filteredSongs = songs.filter(s => {
     if (selectedGenre === 'ALL') return true
-    return s.genre?.toUpperCase() === selectedGenre
+    return normalizeGenre(s.genre) === normalizeGenre(selectedGenre)
   })
 
   // Featured / Song of the Week
@@ -94,7 +113,6 @@ export default function MusicPage() {
     hot: true,
     published: true,
     cover_url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop',
-    audio_url: SAMPLE_AUDIO_FALLBACKS[0],
     created_at: '',
     updated_at: '',
   }
@@ -257,7 +275,7 @@ export default function MusicPage() {
                           gap: 16,
                         }}
                       >
-                        {/* Track Number */}
+                        {/* Track Number (1..20) */}
                         <div style={{
                           width: 28,
                           fontSize: 13,
@@ -337,12 +355,11 @@ export default function MusicPage() {
                           {song.genre}
                         </div>
 
-                        {/* Plays */}
-                        <div style={{ textAlign: 'right', flexShrink: 0, minWidth: 60 }}>
-                          <div style={{ fontSize: 12, fontWeight: 700, color: '#7ab0ff' }}>
-                            {song.plays?.toLocaleString() || 0}
+                        {/* Streaming Links Indicator */}
+                        <div style={{ textAlign: 'right', flexShrink: 0, minWidth: 88 }}>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: '#60a5fa' }}>
+                            Stream Links ↗
                           </div>
-                          <div style={{ fontSize: 9, color: '#3a6a9a' }}>plays</div>
                         </div>
 
                         {/* Duration */}
@@ -444,6 +461,135 @@ export default function MusicPage() {
           </div>
         </div>
       </div>
+
+      {/* Streaming Platforms Modal */}
+      {streamingModalSong && (
+        <div
+          onClick={() => setStreamingModalSong(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 2000,
+            background: 'rgba(3, 8, 18, 0.78)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: 460,
+              background: '#0a1628',
+              border: '1px solid rgba(26,111,255,0.38)',
+              borderRadius: 22,
+              padding: 26,
+              boxShadow: '0 24px 64px rgba(0,0,0,0.65)',
+              color: '#fff',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 18 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div
+                  style={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: 12,
+                    overflow: 'hidden',
+                    background: 'linear-gradient(135deg, #1a6fff, #0a3d9e)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  {streamingModalSong.cover_url ? (
+                    <img
+                      src={streamingModalSong.cover_url}
+                      alt={streamingModalSong.title}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <span style={{ fontSize: 24 }}>🎵</span>
+                  )}
+                </div>
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: '#58a6ff', letterSpacing: 1.5 }}>
+                    STREAM THIS TRACK
+                  </div>
+                  <h3 style={{ fontSize: 19, fontWeight: 800, margin: '2px 0' }}>{streamingModalSong.title}</h3>
+                  <div style={{ fontSize: 13, color: '#8ea8c8' }}>{streamingModalSong.artist}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStreamingModalSong(null)}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: 'rgba(255,255,255,0.06)',
+                  color: '#fff',
+                  cursor: 'pointer',
+                  fontSize: 16,
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gap: 10 }}>
+              {STREAMING_PLATFORMS.filter(p => Boolean(streamingModalSong.streaming_links?.[p.key])).map(p => (
+                <a
+                  key={p.key}
+                  href={streamingModalSong.streaming_links?.[p.key]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '12px 16px',
+                    borderRadius: 12,
+                    background: '#050d1a',
+                    border: `1px solid ${p.accent}55`,
+                    color: '#fff',
+                    textDecoration: 'none',
+                    fontSize: 14,
+                    fontWeight: 700,
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span>{p.icon}</span>
+                    <span>Listen on {p.name}</span>
+                  </span>
+                  <span style={{ color: p.accent, fontSize: 13 }}>Open ↗</span>
+                </a>
+              ))}
+
+              {STREAMING_PLATFORMS.every(p => !streamingModalSong.streaming_links?.[p.key]) && (
+                <div
+                  style={{
+                    padding: 16,
+                    borderRadius: 12,
+                    background: '#050d1a',
+                    border: '1px solid rgba(26,111,255,0.18)',
+                    color: '#8ea8c8',
+                    fontSize: 13,
+                    textAlign: 'center',
+                  }}
+                >
+                  No streaming links have been added for this track yet.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

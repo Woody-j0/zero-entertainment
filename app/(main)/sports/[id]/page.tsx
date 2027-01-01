@@ -1,4 +1,4 @@
-import { supabaseServer } from '../../../lib/supabaseServer'
+import { getSportsPostById } from '../../../lib/sportsStore'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -6,13 +6,9 @@ export const dynamic = 'force-dynamic'
 
 export default async function SportsDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const { data: post, error } = await supabaseServer
-    .from('sports_posts')
-    .select('*')
-    .eq('id', id)
-    .single()
+  const post = await getSportsPostById(id)
 
-  if (error || !post) return notFound()
+  if (!post) return notFound()
 
   return (
     <main style={{ minHeight: '100vh', background: '#050d1a', paddingBottom: 80 }}>

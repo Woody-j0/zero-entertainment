@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import BrandLogo from './BrandLogo'
 
 interface SideNavProps {
   isOpen: boolean
@@ -21,18 +22,19 @@ const SECTIONS = [
   {
     title: 'PLATFORM',
     links: [
+      { name: 'Trending', href: '/trending', icon: '🔥' },
       { name: 'Music', href: '/music', icon: '🎵' },
       { name: 'Videos', href: '/videos', icon: '🎬' },
       { name: 'Rankings', href: '/rankings', icon: '🏆' },
-      { name: 'Beats', href: '/beats', icon: '🎹' },
-      { name: 'Shop', href: '/shop', icon: '👕' },
+      { name: 'Coverage', href: '/coverage', icon: '📸' },
+      { name: 'Social Hub', href: '/social-hub', icon: '📱' },
       { name: 'News', href: '/news', icon: '📰' },
     ],
   },
   {
     title: 'COMPANY',
     links: [
-      { name: 'Advertise', href: '/advertise', icon: '📢' },
+      { name: 'Services', href: '/services', icon: '⚡' },
       { name: 'About Us', href: '/about', icon: 'ℹ️' },
       { name: 'Contact Us', href: '/contact', icon: '📧' },
     ],
@@ -86,11 +88,7 @@ export default function SideNav({ isOpen, onClose }: SideNavProps) {
         {/* Header */}
         <div style={{ padding: '0 28px', marginBottom: 40, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img
-              src="/zero-entertainment-logo.svg"
-              alt="Logo"
-              style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'cover' }}
-            />
+            <BrandLogo size={34} alt="Zero Entertainment Logo" />
             <div>
               <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: 1.5, color: '#fff' }}>ZERO</div>
               <div style={{ fontSize: 7, color: '#1a6fff', letterSpacing: 3 }}>ENTERTAINMENT</div>

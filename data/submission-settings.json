@@ -1,0 +1,42 @@
+{
+  "requirePayment": true,
+  "currency": "NLE",
+  "orangeMoneyNumber": "+232 78 659 487",
+  "orangeMoneyName": "Joseph Amara",
+  "afrimoneyNumber": "+232 77 421924",
+  "afrimoneyName": "Joseph Amara",
+  "bankDetails": "",
+  "paymentInstructions": "Send the exact submission fee for your chosen package via Orange Money or Afrimoney, then enter your Transaction ID and sender number below. Your track becomes eligible for posting once payment is verified by our team.",
+  "tiers": [
+    {
+      "id": "Standard Feature",
+      "badge": "ELIGIBLE FEATURE",
+      "title": "Standard Website Feature",
+      "price": 250,
+      "desc": "Required fee for A&R review and posting on the Zero Entertainment Music page."
+    },
+    {
+      "id": "Homepage Spotlight",
+      "badge": "POPULAR",
+      "title": "Homepage Spotlight",
+      "price": 300,
+      "desc": "Priority review + featured placement on Homepage & Music page."
+    },
+    {
+      "id": "Video Premiere",
+      "badge": "VISUALS",
+      "title": "Video Premiere",
+      "price": 350,
+      "desc": "Exclusive YouTube & Social Hub premiere across our channels."
+    },
+    {
+      "id": "Full Promo & Distribution",
+      "badge": "PRO CAMPAIGN",
+      "title": "Full Promo & Distribution",
+      "price": 500,
+      "desc": "Global DSP distribution + social media & press rollout."
+    }
+  ],
+  "qmoneyNumber": "+232 32445123",
+  "qmoneyName": "Joseph Amara"
+}

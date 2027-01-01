@@ -2,15 +2,17 @@
 'use client';
 
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
+  { name: 'Trending', href: '/trending' },
   { name: 'Music', href: '/music' },
   { name: 'Videos', href: '/videos' },
   { name: 'Rankings', href: '/rankings' },
-  { name: 'Beats', href: '/beats' },
   { name: 'News', href: '/news' },
-  { name: 'Shop', href: '/shop' },
-  { name: 'Advertise', href: '/advertise' },
+  { name: 'Coverage', href: '/coverage' },
+  { name: 'Services', href: '/services' },
+  { name: 'About', href: '/about' },
 ];
 
 export default function Header() {
@@ -31,13 +33,7 @@ export default function Header() {
       }}
     >
       <Link href='/' style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-        <img
-          src='/New%20zero%20logo.SVG.png'
-          alt='Zero Entertainment logo'
-          width={42}
-          height={42}
-          style={{ display: 'block', borderRadius: 12 }}
-        />
+        <BrandLogo size={42} alt='Zero Entertainment logo' />
         <div style={{ display: 'block' }}>
           <div
             style={{

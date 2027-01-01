@@ -13,9 +13,12 @@ export default function NewsTicker() {
 
   useEffect(() => {
     fetch('/api/articles?limit=10')
-      .then(r => r.json())
-      .then(data => setArticles(Array.isArray(data) ? data : []))
-      .catch(() => {})
+      .then(r => (r.ok ? r.json() : null))
+      .then(payload => {
+        const list = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : []
+        setArticles(list)
+      })
+      .catch(() => { })
   }, [])
 
   if (articles.length === 0) return null
