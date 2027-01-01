@@ -147,16 +147,15 @@ export default function MusicPage() {
       `}</style>
 
       {/* Page Header */}
-      <div style={{
+      <div className="ze-section-sm" style={{
         background: 'linear-gradient(135deg, #070f1e, #0a2a5e)',
-        padding: '60px 40px',
         borderBottom: '1px solid rgba(26,111,255,0.2)',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 12, fontWeight: 700 }}>
             LISTEN NOW
           </div>
-          <h1 style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
+          <h1 className="ze-page-title" style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
             Salone Music
           </h1>
           <p style={{ fontSize: 16, color: '#6a8aaa', maxWidth: 520 }}>
@@ -166,8 +165,7 @@ export default function MusicPage() {
       </div>
 
       {/* Genre Filter Bar */}
-      <div style={{
-        padding: '20px 40px',
+      <div className="ze-bar" style={{
         borderBottom: '1px solid rgba(26,111,255,0.1)',
         background: '#070f1e',
         position: 'sticky',
@@ -203,10 +201,10 @@ export default function MusicPage() {
         </div>
       </div>
 
-      <div style={{ padding: '60px 40px' }}>
+      <div className="ze-section-sm">
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 36 }}>
+          <div className="ze-music-grid">
 
             {/* Songs List Column */}
             <div>
@@ -264,7 +262,7 @@ export default function MusicPage() {
                       <div
                         key={song.id}
                         onClick={() => handlePlayClick(song)}
-                        className="song-row"
+                        className="song-row ze-song-row"
                         style={{
                           background: isSelected ? 'rgba(26,111,255,0.14)' : 'rgba(26,111,255,0.03)',
                           border: isSelected ? '1px solid rgba(26,111,255,0.4)' : '1px solid rgba(26,111,255,0.08)',
@@ -345,7 +343,7 @@ export default function MusicPage() {
                         </div>
 
                         {/* Genre Badge */}
-                        <div style={{
+                        <div className="ze-song-genre" style={{
                           fontSize: 10, color: '#1a6fff',
                           background: 'rgba(26,111,255,0.12)',
                           border: '1px solid rgba(26,111,255,0.2)',
@@ -363,7 +361,7 @@ export default function MusicPage() {
                         </div>
 
                         {/* Duration */}
-                        <div style={{
+                        <div className="ze-song-duration" style={{
                           fontSize: 12, color: '#6a8aaa',
                           flexShrink: 0, minWidth: 40,
                           textAlign: 'right',

@@ -88,7 +88,7 @@ export default function Navbar({ socialLinks }: { socialLinks?: SocialLinks }) {
           ? '1px solid rgba(26,111,255,0.2)'
           : '1px solid transparent',
         transition: 'all 0.4s ease',
-        padding: '0 24px',
+        padding: '0 16px',
       }}>
         <div style={{
           maxWidth: 1280,
@@ -142,16 +142,7 @@ export default function Navbar({ socialLinks }: { socialLinks?: SocialLinks }) {
             </Link>
 
             {/* Social Media Links */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                marginLeft: 8,
-                paddingLeft: 12,
-                borderLeft: '1px solid rgba(26,111,255,0.2)',
-              }}
-            >
+            <div className="ze-nav-socials">
               {socials.map(social => (
                 <a
                   key={social.name}
@@ -191,13 +182,7 @@ export default function Navbar({ socialLinks }: { socialLinks?: SocialLinks }) {
           </div>
 
           {/* Desktop Nav Links (shifted right) */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 22,
-            marginLeft: 'auto',
-            marginRight: 22,
-          }}>
+          <div className="ze-nav-links">
             {NAV_LINKS.map(link => (
               <Link
                 key={link.name}
@@ -220,8 +205,8 @@ export default function Navbar({ socialLinks }: { socialLinks?: SocialLinks }) {
           </div>
 
           {/* Right: Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Link href="/submit" style={{
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+            <Link href="/submit" className="ze-submit-nav-btn" style={{
               padding: '7px 16px',
               background: 'linear-gradient(135deg, #1a6fff, #0a3d9e)',
               border: 'none',

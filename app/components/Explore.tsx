@@ -22,13 +22,13 @@ export default function Explore() {
   return (
     <div>
 
-      <section style={{ padding: '80px 40px', background: '#070f1e' }}>
+      <section className="ze-section" style={{ background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div style={{ textAlign: 'center', marginBottom: 44 }}>
             <p style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
               EVERYTHING IN ONE PLACE
             </p>
-            <h2 style={{ fontSize: 40, fontWeight: 800, color: '#fff' }}>
+            <h2 className="ze-section-title" style={{ fontSize: 40, fontWeight: 800, color: '#fff' }}>
               Explore Zero Entertainment
             </h2>
             <p style={{ fontSize: 15, color: '#4a6a8a', marginTop: 12 }}>
@@ -36,7 +36,7 @@ export default function Explore() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+          <div className="ze-explore-grid">
             {SECTIONS.map(sec => (
               <Link
                 key={sec.label}
@@ -76,13 +76,13 @@ export default function Explore() {
         </div>
       </section>
 
-      <section style={{ padding: '80px 40px', background: '#050d1a' }}>
+      <section className="ze-section" style={{ background: '#050d1a' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ marginBottom: 40, textAlign: 'center' }}>
             <p style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
               STAY CONNECTED • TIKTOK, FACEBOOK &amp; YOUTUBE
             </p>
-            <h2 style={{ fontSize: 36, fontWeight: 800, color: '#fff', marginBottom: 10 }}>
+            <h2 className="ze-section-title" style={{ fontSize: 36, fontWeight: 800, color: '#fff', marginBottom: 10 }}>
               Zero Entertainment Social Hub
             </h2>
             <p style={{ fontSize: 14.5, color: '#6a8aaa', maxWidth: 580, margin: '0 auto' }}>

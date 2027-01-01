@@ -194,9 +194,9 @@ export default function ContactPage() {
 
       {/* Page Header */}
       <div
+        className="ze-section"
         style={{
           background: 'linear-gradient(135deg, #070f1e, #0a2a5e)',
-          padding: '80px 40px',
           borderBottom: '1px solid rgba(26,111,255,0.2)',
           textAlign: 'center',
         }}
@@ -205,7 +205,7 @@ export default function ContactPage() {
           <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 16 }}>
             GET IN TOUCH
           </div>
-          <h1 style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 16 }}>
+          <h1 className="ze-page-title" style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 16 }}>
             Contact Us
           </h1>
           <p style={{ fontSize: 16, color: '#6a8aaa', maxWidth: 500, margin: '0 auto' }}>
@@ -215,7 +215,7 @@ export default function ContactPage() {
       </div>
 
       {/* Contact Options */}
-      <section style={{ padding: '80px 40px', background: '#070f1e' }}>
+      <section className="ze-section" style={{ background: '#070f1e' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 8 }}>
@@ -328,7 +328,8 @@ export default function ContactPage() {
       <section
         id="contact-form"
         ref={formSectionRef}
-        style={{ padding: '80px 40px', background: '#050d1a' }}
+        className="ze-section"
+        style={{ background: '#050d1a' }}
       >
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div className="contact-main-grid">

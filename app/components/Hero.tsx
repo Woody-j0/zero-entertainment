@@ -92,13 +92,12 @@ export default function Hero() {
         }
       `}</style>
 
-      <section className="grid-bg" style={{
-        minHeight: '92vh',
+      <section className="grid-bg ze-section-sm" style={{
+        minHeight: 'calc(100svh - 70px)',
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
         overflow: 'hidden',
-        padding: '60px 40px',
       }}>
 
         {/* Background glow orbs */}
@@ -116,17 +115,7 @@ export default function Hero() {
         }} />
 
         {/* Floating brand logo */}
-        <div className="floating" style={{
-          position: 'absolute',
-          right: '8%',
-          top: '18%',
-          width: 320,
-          height: 320,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          pointerEvents: 'none',
-        }}>
+        <div className="floating ze-hero-logo">
           <BrandLogo size={300} variant="hero" alt="Zero Entertainment Brand Logo" />
         </div>
 

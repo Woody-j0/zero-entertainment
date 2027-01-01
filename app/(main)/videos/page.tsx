@@ -122,16 +122,15 @@ export default async function VideosPage({
       `}</style>
 
       {/* Header */}
-      <div style={{
+      <div className="ze-section-sm" style={{
         background: 'linear-gradient(135deg, #070f1e, #0a2a5e)',
-        padding: '60px 40px',
         borderBottom: '1px solid rgba(26,111,255,0.2)',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ fontSize: 11, color: '#1a6fff', letterSpacing: 3, marginBottom: 12 }}>
             WATCH ON YOUTUBE
           </div>
-          <h1 style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
+          <h1 className="ze-page-title" style={{ fontSize: 52, fontWeight: 800, color: '#fff', marginBottom: 12 }}>
             Videos
           </h1>
           <p style={{ fontSize: 16, color: '#6a8aaa', maxWidth: 520 }}>
@@ -141,8 +140,7 @@ export default async function VideosPage({
       </div>
 
       {/* Category Filter */}
-      <div style={{
-        padding: '20px 40px',
+      <div className="ze-bar" style={{
         borderBottom: '1px solid rgba(26,111,255,0.1)',
         background: '#070f1e',
       }}>

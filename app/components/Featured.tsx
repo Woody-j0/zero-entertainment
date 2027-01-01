@@ -35,8 +35,7 @@ export default async function Featured() {
         }
       `}</style>
 
-      <section style={{
-        padding: '80px 40px',
+      <section className="ze-section" style={{
         background: '#050d1a',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -47,7 +46,7 @@ export default async function Featured() {
               fontSize: 11, color: '#1a6fff',
               letterSpacing: 3, marginBottom: 8,
             }}>HANDPICKED FOR YOU</div>
-            <h2 style={{
+            <h2 className="ze-section-title" style={{
               fontSize: 36, fontWeight: 800, color: '#fff',
             }}>Featured This Week</h2>
           </div>
@@ -55,7 +54,7 @@ export default async function Featured() {
           {/* Cards */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
             gap: 24,
           }}>
             {featuredPosts.map((item, index) => {

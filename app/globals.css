@@ -10,17 +10,27 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: #050d1a;
   color: #ffffff;
-  overflow-x: hidden;
+  overflow-x: clip;
+  min-height: 100dvh;
   font-family: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
 }
 
 ::-webkit-scrollbar {
   width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
@@ -30,4 +40,247 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #1a6fff;
   border-radius: 2px;
+}
+
+/* =========================================================
+   Responsive Layout Utilities (Mobile-First Breakpoints)
+   Standard breakpoints: 480px (phone), 768px (tablet), 1024px (laptop)
+   ========================================================= */
+
+.ze-section {
+  padding: 80px 40px;
+}
+
+.ze-section-sm {
+  padding: 60px 40px;
+}
+
+.ze-bar {
+  padding: 20px 40px;
+}
+
+.ze-page-title {
+  font-size: clamp(30px, 5vw, 52px) !important;
+  line-height: 1.1 !important;
+}
+
+.ze-section-title {
+  font-size: clamp(24px, 4vw, 40px) !important;
+  line-height: 1.15 !important;
+}
+
+.ze-cta-box {
+  padding: 72px 60px;
+}
+
+.ze-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.ze-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ze-music-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.ze-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ze-rankings-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ze-rankings-row {
+  min-width: 680px;
+}
+
+/* Navbar responsive rules */
+.ze-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+  margin-right: 22px;
+}
+
+.ze-nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(26, 111, 255, 0.2);
+}
+
+.ze-hero-logo {
+  position: absolute;
+  right: 8%;
+  top: 18%;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ze-player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(5, 13, 26, 0.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(26, 111, 255, 0.2);
+  padding: 12px 24px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 900;
+}
+
+.ze-player-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+/* Laptop / Small Desktop (<= 1120px) */
+@media (max-width: 1120px) {
+  .ze-nav-links {
+    display: none;
+  }
+
+  .ze-hero-logo {
+    right: 2%;
+    top: 22%;
+    opacity: 0.22;
+    transform: scale(0.75);
+  }
+}
+
+/* Tablet (<= 900px) */
+@media (max-width: 900px) {
+  .ze-section {
+    padding: 56px 24px !important;
+  }
+
+  .ze-section-sm {
+    padding: 44px 24px !important;
+  }
+
+  .ze-bar {
+    padding: 16px 24px !important;
+  }
+
+  .ze-cta-box {
+    padding: 48px 28px !important;
+  }
+
+  .ze-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .ze-explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .ze-music-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ze-hero-logo {
+    display: none !important;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .ze-section {
+    padding: 44px 16px !important;
+  }
+
+  .ze-section-sm {
+    padding: 36px 16px !important;
+  }
+
+  .ze-bar {
+    padding: 14px 16px !important;
+  }
+
+  .ze-cta-box {
+    padding: 36px 20px !important;
+    border-radius: 20px !important;
+  }
+
+  .ze-nav-socials {
+    display: none !important;
+  }
+
+  .ze-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ze-explore-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ze-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .ze-song-row {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+
+  .ze-song-genre,
+  .ze-song-duration {
+    display: none !important;
+  }
+
+  .ze-player-bar {
+    padding: 10px 14px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ze-player-volume {
+    display: none !important;
+  }
+
+  .ze-header-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+}
+
+/* Extra-small phones (<= 400px) */
+@media (max-width: 400px) {
+  .ze-submit-nav-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
 }
