@@ -1,3 +1,26 @@
+export interface SubmissionStreamingLinks {
+  spotify?: string
+  apple_music?: string
+  audiomack?: string
+  youtube_music?: string
+  boomplay?: string
+  soundcloud?: string
+}
+
+export const SUBMISSION_STREAMING_PLATFORMS: {
+  key: keyof SubmissionStreamingLinks
+  label: string
+  placeholder: string
+  icon: string
+}[] = [
+  { key: 'spotify', label: 'Spotify URL', placeholder: 'https://open.spotify.com/track/...', icon: '🟢' },
+  { key: 'apple_music', label: 'Apple Music URL', placeholder: 'https://music.apple.com/...', icon: '🍎' },
+  { key: 'audiomack', label: 'Audiomack URL', placeholder: 'https://audiomack.com/...', icon: '🟠' },
+  { key: 'youtube_music', label: 'YouTube / YT Music URL', placeholder: 'https://youtube.com/watch?v=...', icon: '▶️' },
+  { key: 'boomplay', label: 'Boomplay URL', placeholder: 'https://www.boomplay.com/...', icon: '🔵' },
+  { key: 'soundcloud', label: 'SoundCloud URL', placeholder: 'https://soundcloud.com/...', icon: '☁️' },
+]
+
 export type SubmissionStatus = 'pending' | 'reviewing' | 'approved' | 'published' | 'declined'
 export type PaymentStatus = 'unverified' | 'verified' | 'rejected'
 
@@ -77,6 +100,7 @@ export interface MusicSubmission {
   releaseDate?: string
   streamingUrl: string
   youtubeUrl?: string
+  streaming_links?: SubmissionStreamingLinks
   coverUrl?: string
   email: string
   whatsapp: string

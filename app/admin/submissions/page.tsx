@@ -14,10 +14,12 @@ import {
 } from '../_lib/adminClient'
 import {
   DEFAULT_SUBMISSION_SETTINGS,
+  SUBMISSION_STREAMING_PLATFORMS,
   type MusicSubmission,
   type PaymentStatus,
   type SubmissionSettings,
   type SubmissionStatus,
+  type SubmissionStreamingLinks,
 } from '../../lib/submissionTypes'
 
 type AdminSubTab = 'queue' | 'pricing'
@@ -82,19 +84,22 @@ const PAYMENT_STYLES: Record<
   },
 }
 
-function inferStreamingLinks(streamingUrl: string, youtubeUrl?: string) {
-  const links: Record<string, string> = {}
-  const lower = streamingUrl.toLowerCase()
-  if (lower.includes('audiomack')) links.audiomack = streamingUrl
-  else if (lower.includes('spotify')) links.spotify = streamingUrl
-  else if (lower.includes('music.apple') || lower.includes('itunes')) links.apple_music = streamingUrl
-  else if (lower.includes('boomplay')) links.boomplay = streamingUrl
-  else if (lower.includes('soundcloud')) links.soundcloud = streamingUrl
-  else if (lower.includes('youtube') || lower.includes('youtu.be')) links.youtube = streamingUrl
-  else links.audiomack = streamingUrl
-
-  if (youtubeUrl) {
-    links.youtube = youtubeUrl
+function buildMergedStreamingLinks(sub: MusicSubmission): SubmissionStreamingLinks {
+  const links: SubmissionStreamingLinks = { ...(sub.streaming_links || {}) }
+  const lower = (sub.streamingUrl || '').toLowerCase()
+  if (sub.streamingUrl) {
+    if (lower.includes('audiomack') && !links.audiomack) links.audiomack = sub.streamingUrl
+    else if (lower.includes('spotify') && !links.spotify) links.spotify = sub.streamingUrl
+    else if ((lower.includes('music.apple') || lower.includes('itunes')) && !links.apple_music)
+      links.apple_music = sub.streamingUrl
+    else if (lower.includes('boomplay') && !links.boomplay) links.boomplay = sub.streamingUrl
+    else if (lower.includes('soundcloud') && !links.soundcloud) links.soundcloud = sub.streamingUrl
+    else if ((lower.includes('youtube') || lower.includes('youtu.be')) && !links.youtube_music)
+      links.youtube_music = sub.streamingUrl
+    else if (Object.values(links).filter(Boolean).length === 0) links.audiomack = sub.streamingUrl
+  }
+  if (sub.youtubeUrl && !links.youtube_music) {
+    links.youtube_music = sub.youtubeUrl
   }
   return links
 }
@@ -104,10 +109,13 @@ export default function AdminSubmissionsPage() {
 
   // Queue state
   const [items, setItems] = useState<MusicSubmission[]>([])
+  const [storageMode, setStorageMode] = useState<'supabase' | 'local' | null>(null)
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<'all' | SubmissionStatus>('all')
   const [search, setSearch] = useState('')
   const [notes, setNotes] = useState<Record<string, string>>({})
+  const [linkDrafts, setLinkDrafts] = useState<Record<string, SubmissionStreamingLinks>>({})
+  const [editingLinksId, setEditingLinksId] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
 
   // Pricing & Payment settings state
@@ -122,14 +130,20 @@ export default function AdminSubmissionsPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await adminFetch<{ data: MusicSubmission[] }>('/api/submissions')
+      const res = await adminFetch<{ data: MusicSubmission[]; storage?: 'supabase' | 'local' }>(
+        '/api/submissions'
+      )
       const list = Array.isArray(res.data) ? res.data : []
       setItems(list)
+      setStorageMode(res.storage || null)
       const nextNotes: Record<string, string> = {}
+      const nextLinks: Record<string, SubmissionStreamingLinks> = {}
       list.forEach((s) => {
         nextNotes[s.id] = s.adminNote || ''
+        nextLinks[s.id] = buildMergedStreamingLinks(s)
       })
       setNotes(nextNotes)
+      setLinkDrafts(nextLinks)
     } catch (err: any) {
       setError(err.message || 'Failed to load music submissions.')
     } finally {
@@ -159,7 +173,12 @@ export default function AdminSubmissionsPage() {
 
   const updateItem = async (
     id: string,
-    patch: { status?: SubmissionStatus; paymentStatus?: PaymentStatus; adminNote?: string },
+    patch: {
+      status?: SubmissionStatus
+      paymentStatus?: PaymentStatus
+      adminNote?: string
+      streaming_links?: SubmissionStreamingLinks
+    },
     msg?: string
   ) => {
     setBusyId(id)
@@ -199,6 +218,7 @@ export default function AdminSubmissionsPage() {
       const artist = sub.featuring
         ? `${sub.artistName} ft. ${sub.featuring}`
         : sub.artistName
+      const mergedLinks = linkDrafts[sub.id] || buildMergedStreamingLinks(sub)
       await adminFetch('/api/songs', {
         method: 'POST',
         body: JSON.stringify({
@@ -211,12 +231,12 @@ export default function AdminSubmissionsPage() {
           hot: false,
           published: true,
           cover_url: sub.coverUrl || null,
-          streaming_links: inferStreamingLinks(sub.streamingUrl, sub.youtubeUrl),
+          streaming_links: mergedLinks,
         }),
       })
       await updateItem(
         sub.id,
-        { status: 'published', paymentStatus: 'verified' },
+        { status: 'published', paymentStatus: 'verified', streaming_links: mergedLinks },
         `"${sub.trackTitle}" by ${sub.artistName} verified & published to the Music page!`
       )
     } catch (err: any) {
@@ -370,6 +390,25 @@ export default function AdminSubmissionsPage() {
           }}
         >
           {statusMsg}
+        </div>
+      )}
+
+      {storageMode === 'local' && (
+        <div
+          style={{
+            padding: '12px 14px',
+            borderRadius: '10px',
+            background: 'rgba(245,158,11,0.12)',
+            border: '1px solid rgba(245,158,11,0.35)',
+            color: '#fcd34d',
+            fontSize: '12.5px',
+            lineHeight: 1.5,
+          }}
+        >
+          <strong>Database Setup Recommended:</strong> Submissions are currently falling back to
+          local file storage, which does not persist across Vercel serverless instances. Run{' '}
+          <code>supabase/music_submissions.sql</code> once in your Supabase SQL Editor so every
+          artist submission reliably appears here on Vercel.
         </div>
       )}
 
@@ -568,31 +607,50 @@ export default function AdminSubmissionsPage() {
                         <div
                           style={{
                             display: 'flex',
-                            gap: '14px',
+                            gap: '10px',
                             flexWrap: 'wrap',
                             fontSize: '12px',
                             color: ADMIN_THEME.textMuted,
                             marginTop: '8px',
+                            alignItems: 'center',
                           }}
                         >
-                          <a
-                            href={s.streamingUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ color: '#60a5fa', fontWeight: 700, textDecoration: 'none' }}
-                          >
-                            🎧 Listen / Streaming Link ↗
-                          </a>
-                          {s.youtubeUrl && (
+                          {SUBMISSION_STREAMING_PLATFORMS.filter((p) =>
+                            Boolean((linkDrafts[s.id] || buildMergedStreamingLinks(s))[p.key])
+                          ).map((p) => (
                             <a
-                              href={s.youtubeUrl}
+                              key={p.key}
+                              href={(linkDrafts[s.id] || buildMergedStreamingLinks(s))[p.key]}
                               target="_blank"
                               rel="noopener noreferrer"
-                              style={{ color: '#f87171', fontWeight: 700, textDecoration: 'none' }}
+                              style={{
+                                color: '#93c5fd',
+                                fontWeight: 700,
+                                textDecoration: 'none',
+                                padding: '3px 8px',
+                                borderRadius: '6px',
+                                background: 'rgba(59,130,246,0.12)',
+                                border: '1px solid rgba(59,130,246,0.28)',
+                              }}
                             >
-                              ▶ YouTube Video ↗
+                              {p.icon} {p.label.replace(' URL', '')} ↗
                             </a>
-                          )}
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEditingLinksId(editingLinksId === s.id ? null : s.id)
+                            }
+                            style={{
+                              ...btnSecondary,
+                              padding: '4px 10px',
+                              fontSize: '11px',
+                            }}
+                          >
+                            {editingLinksId === s.id
+                              ? 'Hide Streaming Links'
+                              : '✏️ Edit Streaming Links'}
+                          </button>
                           <a
                             href={`mailto:${s.email}?subject=${encodeURIComponent(
                               `Zero Entertainment A&R: ${s.trackTitle}`
@@ -614,6 +672,70 @@ export default function AdminSubmissionsPage() {
                           {s.city && <span>📍 {s.city}</span>}
                           <span>🕒 {new Date(s.createdAt).toLocaleString()}</span>
                         </div>
+
+                        {editingLinksId === s.id && (
+                          <div
+                            style={{
+                              marginTop: '10px',
+                              padding: '12px',
+                              borderRadius: '10px',
+                              background: 'rgba(15, 23, 42, 0.85)',
+                              border: `1px solid ${ADMIN_THEME.border}`,
+                              display: 'grid',
+                              gap: '10px',
+                            }}
+                          >
+                            <div style={{ fontSize: '12px', fontWeight: 800, color: '#93c5fd' }}>
+                              Streaming Platform Links (Passed to /music when published)
+                            </div>
+                            <div
+                              style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                                gap: '8px',
+                              }}
+                            >
+                              {SUBMISSION_STREAMING_PLATFORMS.map((p) => (
+                                <div key={p.key}>
+                                  <label style={{ ...labelStyle, fontSize: '10px' }}>
+                                    {p.icon} {p.label}
+                                  </label>
+                                  <input
+                                    type="url"
+                                    value={linkDrafts[s.id]?.[p.key] || ''}
+                                    onChange={(e) =>
+                                      setLinkDrafts((prev) => ({
+                                        ...prev,
+                                        [s.id]: {
+                                          ...(prev[s.id] || buildMergedStreamingLinks(s)),
+                                          [p.key]: e.target.value,
+                                        },
+                                      }))
+                                    }
+                                    placeholder={p.placeholder}
+                                    style={{ ...inputStyle, padding: '7px 10px', fontSize: '12px' }}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                              <button
+                                type="button"
+                                disabled={busyId === s.id}
+                                onClick={() =>
+                                  updateItem(
+                                    s.id,
+                                    { streaming_links: linkDrafts[s.id] || {} },
+                                    'Streaming links saved for this submission.'
+                                  )
+                                }
+                                style={{ ...btnPrimary, padding: '7px 12px', fontSize: '12px' }}
+                              >
+                                Save Streaming Links
+                              </button>
+                            </div>
+                          </div>
+                        )}
 
                         {s.bioOrStory && (
                           <div
