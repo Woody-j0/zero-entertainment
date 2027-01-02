@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireStaffUser } from '../../../lib/authServer'
+import { sanitizeStreamingLinks } from '../../../lib/songStreamingLinks'
 import {
   deleteSubmission,
   updateSubmission,
@@ -29,8 +30,17 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     ? body.paymentStatus
     : undefined
   const adminNote = typeof body?.adminNote === 'string' ? body.adminNote : undefined
+  const streaming_links =
+    body?.streaming_links !== undefined
+      ? sanitizeStreamingLinks(body.streaming_links)
+      : undefined
 
-  const updated = await updateSubmission(id, { status, paymentStatus, adminNote })
+  const updated = await updateSubmission(id, {
+    status,
+    paymentStatus,
+    adminNote,
+    streaming_links,
+  })
   if (!updated) {
     return NextResponse.json({ error: 'Submission not found.' }, { status: 404 })
   }

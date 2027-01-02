@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   DEFAULT_SUBMISSION_SETTINGS,
+  SUBMISSION_STREAMING_PLATFORMS,
   type SubmissionSettings,
+  type SubmissionStreamingLinks,
 } from '../../lib/submissionTypes'
 
 const GENRES = [
@@ -29,6 +31,15 @@ const RELEASE_TYPES = ['Single', 'EP', 'Album', 'Music Video', 'Freestyle']
 
 const PAYMENT_METHODS = ['Orange Money', 'Afrimoney', 'Qmoney', 'Bank Transfer', 'PayPal / Card / Other']
 
+const emptyStreamingLinks: SubmissionStreamingLinks = {
+  spotify: '',
+  apple_music: '',
+  audiomack: '',
+  youtube_music: '',
+  boomplay: '',
+  soundcloud: '',
+}
+
 const emptyForm = {
   artistName: '',
   featuring: '',
@@ -38,6 +49,7 @@ const emptyForm = {
   releaseDate: '',
   streamingUrl: '',
   youtubeUrl: '',
+  streaming_links: { ...emptyStreamingLinks },
   coverUrl: '',
   email: '',
   whatsapp: '',
@@ -96,6 +108,16 @@ export default function SubmitMusicPage() {
     setForm((prev) => ({ ...prev, [key]: value }))
   }
 
+  const updateStreamingLink = (key: keyof SubmissionStreamingLinks, value: string) => {
+    setForm((prev) => ({
+      ...prev,
+      streaming_links: {
+        ...prev.streaming_links,
+        [key]: value,
+      },
+    }))
+  }
+
   const copyText = (key: string, text: string) => {
     if (!text) return
     navigator.clipboard?.writeText(text).catch(() => {})
@@ -107,14 +129,21 @@ export default function SubmitMusicPage() {
     e.preventDefault()
     setError('')
 
+    const filledStreamingLinks = Object.values(form.streaming_links)
+      .map((u) => (u || '').trim())
+      .filter(Boolean)
+    const firstStreamingLink = filledStreamingLinks[0] || form.streamingUrl.trim()
+
     if (
       !form.artistName.trim() ||
       !form.trackTitle.trim() ||
-      !form.streamingUrl.trim() ||
+      !firstStreamingLink ||
       !form.email.trim() ||
       !form.whatsapp.trim()
     ) {
-      setError('Please complete all required fields marked with *.')
+      setError(
+        'Please complete Artist Name, Track Title, at least one Streaming Link, Email, and WhatsApp number.'
+      )
       return
     }
 
@@ -136,7 +165,11 @@ export default function SubmitMusicPage() {
       const res = await fetch('/api/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          streamingUrl: firstStreamingLink,
+          youtubeUrl: form.streaming_links.youtube_music?.trim() || form.youtubeUrl.trim(),
+        }),
       })
       const json = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -153,6 +186,7 @@ export default function SubmitMusicPage() {
       })
       setForm({
         ...emptyForm,
+        streaming_links: { ...emptyStreamingLinks },
         promotionPackage: settings.tiers[0]?.id || emptyForm.promotionPackage,
       })
       setConfirmedPayment(false)
@@ -492,37 +526,49 @@ export default function SubmitMusicPage() {
 
               {/* Step 2: Streaming & Media Links */}
               <div>
-                <div style={sectionHeaderStyle}>2. STREAMING &amp; ARTWORK LINKS</div>
+                <div style={sectionHeaderStyle}>2. STREAMING PLATFORM &amp; ARTWORK LINKS</div>
+                <p style={{ margin: '-6px 0 12px', fontSize: 12, color: '#94a3b8' }}>
+                  Add links from every platform where your song is live (at least one link is required).
+                </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <div>
-                    <label style={fieldLabelStyle}>
-                      PRIMARY STREAMING OR DEMO LINK * (Audiomack, Spotify, Apple Music, Boomplay, SoundCloud, Drive)
-                    </label>
-                    <input
-                      type="url"
-                      className="sub-input"
-                      value={form.streamingUrl}
-                      onChange={(e) => updateField('streamingUrl', e.target.value)}
-                      placeholder="https://audiomack.com/..."
-                      required
-                      style={fieldInputStyle}
-                    />
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                      gap: 12,
+                    }}
+                  >
+                    {SUBMISSION_STREAMING_PLATFORMS.map((p) => (
+                      <div key={p.key}>
+                        <label style={fieldLabelStyle}>
+                          {p.icon} {p.label.toUpperCase()}
+                        </label>
+                        <input
+                          type="url"
+                          className="sub-input"
+                          value={form.streaming_links[p.key] || ''}
+                          onChange={(e) => updateStreamingLink(p.key, e.target.value)}
+                          placeholder={p.placeholder}
+                          style={fieldInputStyle}
+                        />
+                      </div>
+                    ))}
                   </div>
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
                       gap: 14,
                     }}
                   >
                     <div>
-                      <label style={fieldLabelStyle}>YOUTUBE MUSIC VIDEO LINK (OPTIONAL)</label>
+                      <label style={fieldLabelStyle}>OTHER DEMO / DOWNLOAD LINK (OPTIONAL)</label>
                       <input
                         type="url"
                         className="sub-input"
-                        value={form.youtubeUrl}
-                        onChange={(e) => updateField('youtubeUrl', e.target.value)}
-                        placeholder="https://youtube.com/watch?v=..."
+                        value={form.streamingUrl}
+                        onChange={(e) => updateField('streamingUrl', e.target.value)}
+                        placeholder="https://drive.google.com/..."
                         style={fieldInputStyle}
                       />
                     </div>
